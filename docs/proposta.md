@@ -17,13 +17,13 @@
 
 ## 2. Problema e relação com a meta
 
-O acesso a instrumentos de apoio à P&D (Lei do Bem, subvenção econômica, encomendas tecnológicas, cooperação com ICTs) depende de entender um conjunto extenso de leis, decretos e guias. Pequenas empresas e grupos de pesquisa de regiões com menos estrutura, como o Sertão do São Francisco, em geral não têm equipe jurídica nem orçamento para consultorias ou APIs de modelos grandes.
+O acesso a instrumentos de apoio à P&D (Lei do Bem, subvenção econômica, encomendas tecnológicas, cooperação com ICTs) depende de entender um conjunto extenso de leis, decretos e guias. Pequenas empresas e grupos de pesquisa de regiões com menos estrutura, como o Sertão do São Francisco, em geral não têm equipe jurídica nem orçamento para consultorias ou APIs pagas de modelos grandes.
 
 Um modelo de linguagem pequeno (SLM), executado em hardware modesto e sem custo por token, pode reduzir essa barreira. Isso contribui diretamente para a meta 9.5: mais empresas e pesquisadores conseguem acessar os instrumentos que **aumentam o gasto em P&D** e **ampliam a capacidade tecnológica local**. A pergunta é se esse ganho de acesso vem com qualidade suficiente e custo ambiental menor.
 
 ## 3. Pergunta de pesquisa e hipóteses
 
-**Pergunta:** um SLM local (1,5B–3B parâmetros, quantizado), com few-shot, RAG ou LoRA, atinge qualidade comparável à de um modelo grande via API nas tarefas de orientação sobre o marco legal de CT&I, com menor energia, custo, água e latência?
+**Pergunta:** um SLM local (1,5B–3B parâmetros, quantizado), com few-shot, RAG ou LoRA, atinge qualidade comparável à de um modelo aberto maior (7B) nas tarefas de orientação sobre o marco legal de CT&I, com menor energia, custo, água e latência?
 
 | ID | Hipótese | Como será testada |
 |----|----------|-------------------|
@@ -47,7 +47,7 @@ Nenhum dado pessoal é coletado. `dados/bruto/` não é versionado.
 
 ## 5. Desenho experimental (resumo)
 
-- **3 modelos:** 1 baseline grande via API (`gpt-4o-mini`) + 2 SLMs locais GGUF Q4_K_M via llama.cpp (`Qwen2.5-1.5B-Instruct`, `Llama-3.2-3B-Instruct`).
+- **3 modelos, todos locais e gratuitos** (GGUF Q4_K_M via llama.cpp, GPU RTX 3060): baseline grande `Qwen2.5-7B-Instruct` + 2 SLMs `Qwen2.5-1.5B-Instruct` e `Llama-3.2-3B-Instruct`.
 - **4 tarefas** (padrão da disciplina): `qa_factual`, `resumo_tecnico`, `classificacao_tematica`, `texto_formal`.
 - **4 cenários:** `zero_shot`, `few_shot`, `rag`, `lora`.
 - **3 repetições** com seeds fixas `[13, 29, 47]`.
@@ -81,6 +81,6 @@ Qualidade (Q) por tarefa, energia (E, kWh), custo (C, US$/1k respostas), latênc
 |-------|-----------|
 | SLM local lento demais em CPU | Modelos ≤ 3B em Q4_K_M, contexto ≤ 4096, 3 threads; GPU, se houver, registrada no log |
 | LoRA exige GPU | QLoRA 4-bit em Colab/Kaggle; adaptador fora do Git, convertido para GGUF |
-| Custo da API | Estimativa antes de rodar (tiktoken); só 48 itens × 3 seeds |
+| Custo financeiro | Nenhum: modelos abertos e locais; o custo reportado é só a energia elétrica |
 | Vazamento teste → prompt | Exemplos few-shot e base do RAG separados do teste (split de validação) |
 | Concordância humana baixa | Rubrica com âncoras e rodada de calibração com 5 itens fora do teste |

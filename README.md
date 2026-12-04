@@ -3,7 +3,7 @@
 Projeto AV2 — Laboratório de IA Generativa (LabIA), FACAPE 2026.2.
 **Integrantes:** João Gabriel de Souza Costa · João Henrique Marques dos Reis
 
-Pergunta: um SLM local (1,5B–3B, quantizado) com few-shot, RAG ou LoRA alcança ≥ 90% da qualidade de um modelo grande via API, com menos energia, custo, água e latência, em tarefas de orientação sobre o marco legal brasileiro de CT&I?
+Pergunta: um SLM local (1,5B–3B, quantizado) com few-shot, RAG ou LoRA alcança ≥ 90% da qualidade de um modelo aberto maior (7B), com menos energia, custo, água e latência, em tarefas de orientação sobre o marco legal brasileiro de CT&I?
 
 ## Documentos
 
@@ -30,10 +30,10 @@ artigo/ slides/
 ## Ambiente
 
 ```bash
-python3.12 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env           # preencha a chave da API
+cp .env.example .env           # ajuste os caminhos dos modelos e do llama.cpp
 ```
 
 ## Status das entregas

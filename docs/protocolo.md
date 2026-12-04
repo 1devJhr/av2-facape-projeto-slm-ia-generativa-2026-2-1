@@ -10,7 +10,7 @@
 
 ## 1. Objetivo
 
-Comparar 3 modelos (1 grande via API e 2 SLMs locais) em 4 tarefas de orientação sobre o marco legal brasileiro de CT&I, em 4 cenários de adaptação, medindo qualidade, energia, custo, água e latência, e decidir pelo GreenUtilityScore (GUS) em 3 perfis.
+Comparar 3 modelos locais (1 modelo maior de referência, 7B, e 2 SLMs de 1,5B e 3B) em 4 tarefas de orientação sobre o marco legal brasileiro de CT&I, em 4 cenários de adaptação, medindo qualidade, energia, custo, água e latência, e decidir pelo GreenUtilityScore (GUS) em 3 perfis.
 
 **Critério de sucesso do SLM (padrão da disciplina):** Q_SLM ≥ 0,90 × Q_baseline, com E e C menores.
 
@@ -18,7 +18,7 @@ Comparar 3 modelos (1 grande via API e 2 SLMs locais) em 4 tarefas de orientaç�
 
 | Fator | Níveis |
 |-------|--------|
-| Modelo (3) | `gpt-4o-mini` (baseline grande, API) · `qwen2.5-1.5b-instruct-q4_k_m` (local) · `llama-3.2-3b-instruct-q4_k_m` (local) |
+| Modelo (3) | `qwen2.5-7b-instruct-q4_k_m` (baseline grande) · `qwen2.5-1.5b-instruct-q4_k_m` (SLM) · `llama-3.2-3b-instruct-q4_k_m` (SLM). Todos locais, via llama.cpp com GPU (RTX 3060 12 GB) |
 | Tarefa (4) | `qa_factual` · `resumo_tecnico` · `classificacao_tematica` · `texto_formal` |
 | Cenário (4) | `zero_shot` · `few_shot` (3 exemplos) · `rag` (top-k = 3) · `lora` |
 | Repetição (3) | seeds 13, 29, 47 |
@@ -27,7 +27,7 @@ Comparar 3 modelos (1 grande via API e 2 SLMs locais) em 4 tarefas de orientaç�
 
 - **E4:** cenários `zero_shot` e `few_shot` → 3 × 4 × 2 × 3 = **72 rodadas**.
 - **E5:** `rag` (+ ablação, que não entra nas 144).
-- **E6:** `lora`. Para o baseline via API, o cenário `lora` usa o fine-tuning gerenciado do provedor; se não estiver disponível, a célula fica registrada como `nao_aplicavel` com justificativa no diário (desvio declarado).
+- **E6:** `lora`, aplicado aos 3 modelos (QLoRA). O conjunto de treino (`dados/splits/treino.csv`) é construído na E6 a partir de artigos que não aparecem no teste.
 
 ## 3. Corpus e splits
 
@@ -47,7 +47,7 @@ Comparar 3 modelos (1 grande via API e 2 SLMs locais) em 4 tarefas de orientaç�
 | `qa_factual` | Pergunta sobre o marco legal → resposta curta + fonte | F1 de tokens vs. ouro (normalizado), mais **fidelidade** (0/1, a resposta é sustentada pela fonte) | JSON `{resposta, fonte}` |
 | `resumo_tecnico` | Trecho de lei/guia (≤ 1.500 tokens) → resumo em ≤ 120 palavras | ROUGE-L F vs. resumo-ouro, mais avaliação humana (E6) | texto |
 | `classificacao_tematica` | Trecho → 1 de 6 classes | **Macro-F1** | JSON `{classe, confianca, justificativa}` |
-| `texto_formal` | Situação → ofício/parecer formal + metadados | Rubrica humana 1–5 normalizada para [0, 1], mais schema válido | JSON `{parecer, tema, urgencia, palavras_chave}` |
+| `texto_formal` | Situação → ofício/parecer formal + metadados | **E4 (automática):** média de 5 critérios 0/1 ou [0, 1]: schema válido, tema correto, urgência correta, cobertura das palavras-chave do ouro e citação da base legal esperada. **E6:** rubrica humana 1–5 normalizada | JSON `{parecer, tema, urgencia, palavras_chave}` |
 
 **Classes de `classificacao_tematica`:** `financiamento_fomento`, `incentivo_fiscal`, `propriedade_intelectual`, `recursos_humanos_pd`, `infraestrutura_pesquisa`, `cooperacao_ict_empresa`.
 
@@ -75,10 +75,9 @@ Os prompts são versionados em `prompts/` (`<tarefa>_<cenario>_v<N>.txt`). A ver
 - **Latência (L):** ms por item, de parede (`time.perf_counter`), média por rodada. Inclui a recuperação no cenário RAG.
 - **Energia (E, kWh):**
   - Local: **CodeCarbon** (`OfflineEmissionsTracker`, país BRA) envolvendo cada rodada; log em `logs/energia/`.
-  - API: estimativa por token com fator declarado (Wh por 1k tokens, citado com fonte em `configs/experimento-base.yaml`). Por ser estimativa e não medição, isso é declarado como limitação.
+  - Como todos os modelos rodam na mesma máquina, a energia é medida do mesmo jeito para os 3 (CPU + GPU + RAM pelo CodeCarbon, com a GPU lida via NVML).
 - **Custo (C, US$ por 1.000 respostas):**
-  - API: `n_in × p_in + n_out × p_out`, com a tabela de preços e a data registradas.
-  - Local: energia × tarifa elétrica (R$/kWh convertido para US$, cotação e data registradas). A amortização do hardware fica de fora e é declarada.
+  - Sem API: custo = energia × tarifa elétrica (R$/kWh convertido para US$, cotação e data registradas). A amortização do hardware fica de fora e é declarada.
 - **Água (W, litros):** `W = E × PUE × WUE_site + E × PUE × WUE_fonte`. Fatores no YAML com fonte. Local: PUE = 1,0 e WUE só da geração elétrica; datacenter: PUE e WUE publicados pelo provedor ou médias da literatura.
 - Todo fator tem **valor, unidade, fonte e data** em `configs/experimento-base.yaml`. Os logs brutos ficam em `logs/`.
 
@@ -131,7 +130,7 @@ latencia_ms_media,energia_kwh,custo_usd_1k,agua_l,hardware,status,observacao
 
 ## 11. Ameaças à validade
 
-- **Interna:** a energia da API é estimada, não medida; a carga de fundo da máquina afeta a medição local (mitigação: máquina dedicada durante a rodada, mesmas condições).
+- **Interna:** o baseline de 7B é local, não um modelo de fronteira via API, então a comparação mede "SLM × modelo maior aberto"; a carga de fundo da máquina afeta a medição local (mitigação: máquina dedicada durante a rodada, mesmas condições).
 - **Construto:** F1 de tokens e ROUGE subestimam respostas corretas com outras palavras (mitigação: avaliação humana e fidelidade).
 - **Externa:** corpus restrito à legislação federal de CT&I; os resultados podem não valer para outros domínios.
 - **Conclusão:** 48 itens dão pouco poder estatístico para diferenças pequenas; decidir pelos IC95, não por médias pontuais.

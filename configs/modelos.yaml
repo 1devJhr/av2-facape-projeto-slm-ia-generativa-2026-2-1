@@ -1,31 +1,36 @@
 # Modelos do benchmark. Pesos GGUF NUNCA vão para o Git: só repositório, arquivo e hash.
+# Todos rodam localmente via llama.cpp (llama-server, API compatível com OpenAI): custo zero de licença/API.
+# Caminho local dos pesos: variável LABIA_DIR_MODELOS no .env.
+llama_cpp:
+  build: b12991
+  binario: llama-b12991-bin-win-cuda-13.5-x64.zip
+  origem: https://github.com/ggml-org/llama.cpp/releases/tag/b12991
+  n_gpu_layers: 99        # todas as camadas na GPU (RTX 3060 12 GB)
+  contexto: 4096
+  threads: 3
+  porta: 8080
+
 modelos:
-  - id: gpt-4o-mini
+  - id: qwen2.5-7b-instruct-q4_k_m
     papel: baseline_grande
-    trilha: api
-    provedor: openai
-    variavel_ambiente_chave: OPENAI_API_KEY
+    origem_hf: bartowski/Qwen2.5-7B-Instruct-GGUF
+    arquivo: Qwen2.5-7B-Instruct-Q4_K_M.gguf
+    sha256: 65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423
+    parametros: 7.6e9
+    licenca: Apache-2.0
 
   - id: qwen2.5-1.5b-instruct-q4_k_m
     papel: slm
-    trilha: local
-    backend: llama.cpp (llama-server, API compatível com OpenAI)
     origem_hf: Qwen/Qwen2.5-1.5B-Instruct-GGUF
     arquivo: qwen2.5-1.5b-instruct-q4_k_m.gguf
-    sha256: "TODO"
+    sha256: 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
     parametros: 1.5e9
     licenca: Apache-2.0
-    contexto: 4096
-    threads: 3
 
   - id: llama-3.2-3b-instruct-q4_k_m
     papel: slm
-    trilha: local
-    backend: llama.cpp (llama-server, API compatível com OpenAI)
     origem_hf: bartowski/Llama-3.2-3B-Instruct-GGUF
     arquivo: Llama-3.2-3B-Instruct-Q4_K_M.gguf
-    sha256: "TODO"
+    sha256: 6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff
     parametros: 3.2e9
     licenca: Llama 3.2 Community License
-    contexto: 4096
-    threads: 3

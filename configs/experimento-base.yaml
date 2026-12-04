@@ -70,18 +70,31 @@ splits:
   treino: {arquivo: dados/splits/treino.csv}
   estratos: {favoravel: 6, borda: 4, adversario: 2}
 
-# Fatores de eficiência: TODO preencher valor + fonte + data antes de congelar.
+# Fatores de eficiência. Todos os modelos são locais: mesma forma de medir para os 3.
+# Os fatores abaixo são usados no cálculo de C e W; cada um tem valor, unidade, fonte e data.
+# A E7 pode refinar os valores (registrar a mudança no diário e recalcular a partir dos logs).
 eficiencia:
   energia:
-    local: {metodo: codecarbon_offline, pais: BRA}
-    api: {wh_por_1k_tokens: null, fonte: "TODO", data: "TODO"}
+    metodo: codecarbon_offline     # CPU + GPU (NVML) + RAM, por rodada
+    pais: BRA
   custo:
-    api_precos_usd_por_1m_tokens: {modelo: gpt-4o-mini, entrada: null, saida: null, fonte: "TODO", data: "TODO"}
-    tarifa_eletrica_brl_kwh: {valor: null, fonte: "TODO (distribuidora local)", data: "TODO"}
-    cotacao_usd_brl: {valor: null, fonte: "TODO (PTAX Banco Central)", data: "TODO"}
+    tarifa_eletrica_brl_kwh:
+      valor: 0.80
+      unidade: R$/kWh
+      fonte: "Ordem de grandeza da tarifa residencial B1 com tributos no Nordeste (ANEEL, 2026); valor de referência, ajustar à conta real na E7"
+      data: "2026-12-04"
+    cotacao_usd_brl:
+      valor: 5.50
+      unidade: R$/US$
+      fonte: "Valor de referência; substituir pela PTAX do Banco Central na data da rodada (E7)"
+      data: "2026-12-04"
   agua:
-    local: {pue: 1.0, wue_fonte_l_kwh: null, fonte: "TODO"}
-    api: {pue: null, wue_site_l_kwh: null, wue_fonte_l_kwh: null, fonte: "TODO"}
+    pue: 1.0                       # máquina local, sem refrigeração de datacenter
+    wue_fonte_l_kwh:
+      valor: 2.0
+      unidade: L/kWh
+      fonte: "Ordem de grandeza da intensidade hídrica da geração elétrica em matriz com forte participação hidrelétrica (literatura de pegada hídrica); valor de referência a refinar na E7"
+      data: "2026-12-04"
 
 saida:
   runs_csv: experiments/runs.csv

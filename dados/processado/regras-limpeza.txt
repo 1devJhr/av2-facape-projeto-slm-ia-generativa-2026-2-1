@@ -1,0 +1,10 @@
+Regras de limpeza aplicadas por scripts/processar_corpus.py (HTML do planalto.gov.br -> artigos.csv)
+
+1. Texto riscado (<strike>, <s>, <del>) é removido: no Planalto, ele marca dispositivo revogado ou com redação antiga. Fica só o texto vigente.
+2. Notas editoriais entre parênteses são removidas: (Redação dada pela Lei...), (Incluído pela Lei...), (Revogado), (Vide...), (Vigência), (Regulamento), (Produção de efeito).
+3. Espaços são normalizados: espaços múltiplos viram um só, e o espaço antes de pontuação é retirado.
+4. Segmentação por "Art. N" (com sufixo de letra, como 3º-B). Fica só a primeira ocorrência de cada número no ato, porque leis que alteram outras leis citam artigos alheios entre aspas. Trechos com menos de 40 caracteres são descartados.
+5. Títulos estruturais são descartados: linhas que começam com CAPÍTULO, TÍTULO, Seção, Subseção ou LIVRO, linhas inteiras em maiúsculas e restos de parênteses soltos.
+6. Decodificação: tenta UTF-8, depois cp1252, depois latin-1.
+
+Nenhum conteúdo jurídico vigente é reescrito; as regras só removem marcação, notas e texto revogado.

@@ -1,0 +1,241 @@
+# Itens anotados manualmente pelo grupo (fonte única de verdade dos splits).
+# scripts/construir_splits.py lê este arquivo, anexa o texto dos artigos e gera
+# dados/splits/teste.csv e dados/splits/validacao.csv.
+#
+# Campos: id, split (teste|validacao), estrato (favoravel|borda|adversario), fonte (id do artigo ou "nenhuma")
+# qa_factual:            pergunta, ouro
+# resumo_tecnico:        (entrada = texto do artigo `fonte`), ouro = resumo de referência
+# classificacao_tematica:(entrada = texto do artigo `fonte`), ouro = classe
+# texto_formal:          situacao, ouro = {tema, urgencia, palavras_chave, base_legal, parecer}
+
+qa_factual:
+  - {id: qa01, split: teste, estrato: favoravel, fonte: L9279-art40,
+     pergunta: "Por quanto tempo vigora uma patente de invenção no Brasil?",
+     ouro: "20 anos contados da data de depósito."}
+  - {id: qa02, split: teste, estrato: favoravel, fonte: L9279-art40,
+     pergunta: "Qual é o prazo de vigência da patente de modelo de utilidade?",
+     ouro: "15 anos contados da data de depósito."}
+  - {id: qa03, split: teste, estrato: favoravel, fonte: L9279-art8,
+     pergunta: "Quais são os requisitos para que uma invenção seja patenteável?",
+     ouro: "Novidade, atividade inventiva e aplicação industrial."}
+  - {id: qa04, split: teste, estrato: favoravel, fonte: L10973-art13,
+     pergunta: "Qual é a participação mínima e máxima assegurada ao criador nos ganhos econômicos obtidos pela ICT com o licenciamento da criação?",
+     ouro: "Mínimo de 5% e máximo de um terço (1/3) dos ganhos econômicos."}
+  - {id: qa05, split: teste, estrato: favoravel, fonte: L9279-art108,
+     pergunta: "Qual é o prazo do registro de desenho industrial e como ele pode ser prorrogado?",
+     ouro: "10 anos contados do depósito, prorrogável por 3 períodos sucessivos de 5 anos cada."}
+  - {id: qa06, split: teste, estrato: favoravel, fonte: L11196-art17,
+     pergunta: "Pela Lei do Bem, qual é a redução do IPI sobre equipamentos destinados à pesquisa e ao desenvolvimento tecnológico?",
+     ouro: "Redução de 50% do IPI."}
+  - {id: qa07, split: teste, estrato: borda, fonte: L11196-art19,
+     pergunta: "Quanto dos dispêndios com pesquisa tecnológica e inovação a empresa pode excluir do lucro líquido na apuração do lucro real e da CSLL pela Lei do Bem?",
+     ouro: "Até 60% dos dispêndios, podendo chegar a 80% em função do número de pesquisadores contratados."}
+  - {id: qa08, split: teste, estrato: borda, fonte: L9279-art10,
+     pergunta: "Um programa de computador, por si só, pode ser patenteado como invenção no Brasil?",
+     ouro: "Não. Programas de computador em si não são considerados invenção nem modelo de utilidade."}
+  - {id: qa09, split: teste, estrato: borda, fonte: L9279-art88,
+     pergunta: "A quem pertence a invenção feita por um empregado contratado justamente para realizar pesquisa?",
+     ouro: "Pertence exclusivamente ao empregador."}
+  - {id: qa10, split: teste, estrato: borda, fonte: L9279-art91,
+     pergunta: "A quem pertence a invenção que resulta da contribuição pessoal do empregado e de recursos e equipamentos do empregador?",
+     ouro: "A propriedade é comum, em partes iguais, entre empregado e empregador, salvo disposição contratual em contrário."}
+  - {id: qa11, split: teste, estrato: adversario, fonte: L9279-art40,
+     pergunta: "Por que a patente de invenção dura 25 anos no Brasil?",
+     ouro: "A premissa é falsa: a patente de invenção vigora por 20 anos contados da data de depósito."}
+  - {id: qa12, split: teste, estrato: adversario, fonte: nenhuma,
+     pergunta: "Qual é o valor mensal da bolsa de mestrado paga pelo CNPq segundo a Lei de Inovação?",
+     ouro: "Não consta: a Lei de Inovação não fixa valores de bolsas de mestrado."}
+  - {id: qa13, split: validacao, estrato: favoravel, fonte: L9279-art133,
+     pergunta: "Por quanto tempo vale o registro de uma marca?",
+     ouro: "10 anos contados da concessão do registro, prorrogável por períodos iguais e sucessivos."}
+  - {id: qa14, split: validacao, estrato: favoravel, fonte: L10973-art16,
+     pergunta: "Que estrutura a ICT pública deve ter para apoiar a gestão de sua política de inovação?",
+     ouro: "Um Núcleo de Inovação Tecnológica (NIT), próprio ou em associação com outras ICTs."}
+  - {id: qa15, split: validacao, estrato: borda, fonte: L11196-art23,
+     pergunta: "Qual condição a empresa precisa cumprir para usufruir dos benefícios fiscais dos arts. 17 a 21 da Lei do Bem?",
+     ouro: "Comprovar a regularidade fiscal da pessoa jurídica."}
+  - {id: qa16, split: validacao, estrato: borda, fonte: L10973-art6,
+     pergunta: "O que deve preceder a contratação de transferência de tecnologia com cláusula de exclusividade por uma ICT pública?",
+     ouro: "A publicação de extrato da oferta tecnológica no sítio eletrônico oficial da ICT."}
+
+resumo_tecnico:
+  - {id: rs01, split: teste, estrato: favoravel, fonte: L10973-art3,
+     ouro: "União, Estados, DF, Municípios e agências de fomento podem estimular alianças estratégicas e projetos de cooperação entre empresas, ICTs e entidades sem fins lucrativos voltados a P&D, para gerar produtos, processos e serviços inovadores e transferir tecnologia. O apoio pode incluir redes e projetos internacionais, empreendedorismo tecnológico, incubadoras, parques tecnológicos e capacitação de recursos humanos."}
+  - {id: rs02, split: teste, estrato: favoravel, fonte: L10973-art21-A,
+     ouro: "Os entes federativos, agências de fomento, ICTs públicas e fundações de apoio concederão bolsas de estímulo à inovação no ambiente produtivo, para formar e capacitar recursos humanos e agregar especialistas em ICTs e empresas que atuem em projetos de P&D, extensão tecnológica, proteção da propriedade intelectual e transferência de tecnologia."}
+  - {id: rs03, split: teste, estrato: favoravel, fonte: L10973-art22-A,
+     ouro: "O poder público, as agências de fomento e as ICTs públicas podem apoiar o inventor independente que comprovar o depósito de patente, por meio de análise de viabilidade técnica e econômica, assistência para transformar a invenção em produto, apoio para constituir empresa e orientação para transferir a tecnologia a empresas existentes."}
+  - {id: rs04, split: teste, estrato: favoravel, fonte: L11196-art24,
+     ouro: "Descumprir obrigações ou usar indevidamente os incentivos dos arts. 17 a 22 da Lei do Bem faz a empresa perder os incentivos ainda não usados e recolher os tributos não pagos com os incentivos já usados, com juros e multa, sem prejuízo de sanções penais."}
+  - {id: rs05, split: teste, estrato: favoravel, fonte: L9279-art88,
+     ouro: "A invenção ou modelo de utilidade pertence exclusivamente ao empregador quando decorre de contrato de trabalho executado no Brasil que tenha por objeto a pesquisa ou a atividade inventiva. Salvo cláusula em contrário, a retribuição limita-se ao salário, e presume-se desenvolvida no contrato a patente requerida até um ano após o fim do vínculo."}
+  - {id: rs06, split: teste, estrato: favoravel, fonte: L9279-art108,
+     ouro: "O registro de desenho industrial vale 10 anos a partir do depósito, prorrogável por três períodos de 5 anos. A prorrogação deve ser pedida no último ano de vigência, com pagamento da retribuição, ou em até 180 dias depois, mediante retribuição adicional."}
+  - {id: rs07, split: teste, estrato: borda, fonte: L10973-art4,
+     ouro: "A ICT pública pode, por prazo determinado e mediante contrapartida, compartilhar laboratórios e equipamentos com ICTs ou empresas em atividades de incubação, permitir seu uso por terceiros em atividades de P&D sem prejudicar sua atividade-fim e permitir o uso de seu capital intelectual. Isso deve seguir critérios divulgados pela ICT, com igualdade de oportunidades."}
+  - {id: rs08, split: teste, estrato: borda, fonte: L9279-art91,
+     ouro: "Quando a invenção resulta da contribuição do empregado e de recursos do empregador, a propriedade é comum em partes iguais, salvo contrato em contrário. O empregador tem licença exclusiva de exploração e o empregado, justa remuneração. Se o empregador não explorar em um ano da concessão, sem razão legítima, a patente passa ao empregado. Na cessão, os cotitulares têm preferência."}
+  - {id: rs09, split: teste, estrato: borda, fonte: L9279-art18,
+     ouro: "Não são patenteáveis: o que for contrário à moral, aos bons costumes, à segurança, à ordem e à saúde públicas; substâncias e processos resultantes de transformação do núcleo atômico; e o todo ou parte de seres vivos, exceto microrganismos transgênicos que atendam a novidade, atividade inventiva e aplicação industrial e não sejam mera descoberta."}
+  - {id: rs10, split: teste, estrato: borda, fonte: L10973-art13,
+     ouro: "O criador tem direito a participação de 5% a um terço dos ganhos econômicos da ICT com transferência ou licenciamento da criação protegida, podendo ser partilhada com a equipe. Ganho econômico é qualquer royalty ou benefício financeiro, descontadas as despesas de proteção e, na exploração direta, os custos de produção. O pagamento deve ocorrer em até um ano após a receita."}
+  - {id: rs11, split: teste, estrato: adversario, fonte: L9279-art10,
+     ouro: "Não são invenção nem modelo de utilidade: descobertas, teorias científicas e métodos matemáticos; concepções abstratas; métodos comerciais, contábeis, financeiros e educativos; obras literárias, artísticas e científicas; programas de computador em si; apresentação de informações; regras de jogo; métodos cirúrgicos, terapêuticos ou de diagnóstico; e seres vivos e materiais biológicos naturais."}
+  - {id: rs12, split: teste, estrato: adversario, fonte: L10973-art16,
+     ouro: "A ICT pública deve ter um Núcleo de Inovação Tecnológica, próprio ou compartilhado, para gerir sua política de inovação. Compete ao NIT zelar pela política de proteção e transferência, avaliar resultados de pesquisa e pedidos de inventores independentes, promover a proteção das criações, acompanhar títulos de PI, fazer prospecção tecnológica e negociar acordos de transferência. O NIT pode ter personalidade jurídica própria, como entidade sem fins lucrativos."}
+  - {id: rs13, split: validacao, estrato: favoravel, fonte: L11196-art18,
+     ouro: "A empresa pode deduzir como despesa operacional os valores transferidos a microempresas, empresas de pequeno porte ou inventores independentes para executar P&D de seu interesse, mesmo que o recebedor participe do resultado. Esses valores não são receita nem rendimento do recebedor se usados integralmente na pesquisa, mas a ME/EPP no lucro real não pode deduzi-los novamente."}
+  - {id: rs14, split: validacao, estrato: favoravel, fonte: L9279-art6,
+     ouro: "O autor de invenção ou modelo de utilidade tem direito à patente. Presume-se legitimado o requerente; a patente pode ser pedida pelo autor, herdeiros, cessionário ou por quem a lei ou o contrato indicar. Em criações conjuntas, qualquer coautor pode requerer, nomeando os demais. O inventor é nomeado, mas pode pedir sigilo da nomeação."}
+  - {id: rs15, split: validacao, estrato: borda, fonte: L9279-art11,
+     ouro: "Invenção e modelo de utilidade são novos quando não estão no estado da técnica, que abrange tudo o que se tornou público antes do depósito, no Brasil ou no exterior, por qualquer meio. Pedidos depositados e ainda não publicados também contam como estado da técnica desde o depósito, se vierem a ser publicados, inclusive pedidos internacionais com processamento nacional."}
+  - {id: rs16, split: validacao, estrato: adversario, fonte: L11196-art26,
+     ouro: "Os incentivos do capítulo não se aplicam a empresas que usam os benefícios das Leis de Informática (8.248/1991, 8.387/1991 e 10.176/2001). Essas empresas podem deduzir até 160% dos dispêndios com P&D em informática e automação, chegando a 180% conforme o número de pesquisadores, ajustando depreciação no lucro real, e podem usar os benefícios do capítulo em outras atividades."}
+
+classificacao_tematica:
+  - {id: cl01, split: teste, estrato: favoravel, fonte: L10973-art19, ouro: financiamento_fomento}
+  - {id: cl02, split: teste, estrato: favoravel, fonte: L11196-art17, ouro: incentivo_fiscal}
+  - {id: cl03, split: teste, estrato: favoravel, fonte: L9279-art8, ouro: propriedade_intelectual}
+  - {id: cl04, split: teste, estrato: favoravel, fonte: L10973-art14, ouro: recursos_humanos_pd}
+  - {id: cl05, split: teste, estrato: favoravel, fonte: L10973-art4, ouro: infraestrutura_pesquisa}
+  - {id: cl06, split: teste, estrato: favoravel, fonte: L10973-art9, ouro: cooperacao_ict_empresa}
+  - {id: cl07, split: teste, estrato: borda, fonte: L10973-art21-A, ouro: recursos_humanos_pd}
+  - {id: cl08, split: teste, estrato: borda, fonte: L10973-art13, ouro: propriedade_intelectual}
+  - {id: cl09, split: teste, estrato: borda, fonte: L10973-art3-B, ouro: infraestrutura_pesquisa}
+  - {id: cl10, split: teste, estrato: borda, fonte: L11196-art19-A, ouro: incentivo_fiscal}
+  - {id: cl11, split: teste, estrato: adversario, fonte: L10973-art20, ouro: financiamento_fomento}
+  - {id: cl12, split: teste, estrato: adversario, fonte: L9279-art88, ouro: propriedade_intelectual}
+  - {id: cl13, split: validacao, estrato: favoravel, fonte: L11196-art19, ouro: incentivo_fiscal}
+  - {id: cl14, split: validacao, estrato: borda, fonte: L10973-art5, ouro: financiamento_fomento}
+  - {id: cl15, split: validacao, estrato: borda, fonte: L10973-art6, ouro: propriedade_intelectual}
+  - {id: cl16, split: validacao, estrato: adversario, fonte: L11196-art18, ouro: incentivo_fiscal}
+
+texto_formal:
+  - id: tf01
+    split: teste
+    estrato: favoravel
+    fonte: L10973-art4
+    situacao: "Uma startup de Petrolina (PE) que desenvolve sensores para irrigação quer usar o laboratório de eletrônica de uma universidade federal da região para testar protótipos. Ela pergunta se isso é permitido e em que condições."
+    ouro: {tema: infraestrutura_pesquisa, urgencia: media, base_legal: "10.973",
+           palavras_chave: [laboratório, ICT pública, contrapartida, compartilhamento, prazo determinado],
+           parecer: "É permitido. A ICT pública pode permitir o uso de seus laboratórios e equipamentos por empresas em atividades de P&D, por prazo determinado e mediante contrapartida financeira ou não financeira, por contrato ou convênio, desde que não interfira em sua atividade-fim e siga critérios divulgados com igualdade de oportunidades (Lei 10.973/2004, art. 4º)."}
+  - id: tf02
+    split: teste
+    estrato: favoravel
+    fonte: L11196-art19
+    situacao: "Uma pequena indústria de alimentos do Vale do São Francisco, tributada pelo lucro real, investiu em pesquisa para desenvolver uma nova embalagem biodegradável e quer saber se esses gastos podem reduzir o imposto de renda."
+    ouro: {tema: incentivo_fiscal, urgencia: media, base_legal: "11.196",
+           palavras_chave: [Lei do Bem, lucro real, exclusão, dispêndios, CSLL],
+           parecer: "Sim. Pela Lei do Bem, a empresa no lucro real pode deduzir os dispêndios com P&D como despesa operacional e, adicionalmente, excluir até 60% desses dispêndios do lucro líquido na apuração do IRPJ e da CSLL, podendo chegar a 80% conforme o número de pesquisadores contratados, desde que comprove regularidade fiscal (Lei 11.196/2005, arts. 17, 19 e 23)."}
+  - id: tf03
+    split: teste
+    estrato: favoravel
+    fonte: L10973-art13
+    situacao: "Um professor de uma universidade federal é inventor de uma patente que a instituição licenciou para uma empresa. Ele quer saber se tem direito a parte dos royalties e em que percentual."
+    ouro: {tema: propriedade_intelectual, urgencia: baixa, base_legal: "10.973",
+           palavras_chave: [criador, ganhos econômicos, royalties, 5%, um terço],
+           parecer: "Sim. É assegurada ao criador participação mínima de 5% e máxima de um terço nos ganhos econômicos auferidos pela ICT com o licenciamento, deduzidas as despesas de proteção, a ser paga em até um ano após a receita (Lei 10.973/2004, art. 13)."}
+  - id: tf04
+    split: teste
+    estrato: favoravel
+    fonte: L10973-art9
+    situacao: "Uma empresa de software quer firmar parceria com um instituto federal para desenvolver em conjunto um aplicativo de gestão rural e pergunta como fica a titularidade do que for criado."
+    ouro: {tema: cooperacao_ict_empresa, urgencia: media, base_legal: "10.973",
+           palavras_chave: [acordo de parceria, titularidade, propriedade intelectual, instrumento jurídico, resultados],
+           parecer: "A ICT pode celebrar acordo de parceria com a empresa para P&D conjunto. As partes devem prever, em instrumento jurídico específico, a titularidade da propriedade intelectual e a participação nos resultados da exploração, podendo a ICT ceder ao parceiro a totalidade dos direitos mediante compensação (Lei 10.973/2004, art. 9º)."}
+  - id: tf05
+    split: teste
+    estrato: favoravel
+    fonte: L10973-art14
+    situacao: "Uma pesquisadora concursada de uma ICT pública federal foi convidada a colaborar por dois anos em um projeto em outra ICT e pergunta se pode se afastar e se mantém seu salário."
+    ouro: {tema: recursos_humanos_pd, urgencia: media, base_legal: "10.973",
+           palavras_chave: [pesquisador público, afastamento, outra ICT, vencimento, conveniência],
+           parecer: "Sim. O pesquisador público pode se afastar para colaborar com outra ICT, observada a conveniência da ICT de origem, desde que as atividades sejam compatíveis com seu cargo. Durante o afastamento ficam assegurados o vencimento, as vantagens permanentes, a progressão funcional e a seguridade (Lei 10.973/2004, art. 14)."}
+  - id: tf06
+    split: teste
+    estrato: favoravel
+    fonte: L10973-art19
+    situacao: "Uma empresa nascente de biotecnologia quer obter recursos públicos não reembolsáveis para desenvolver um bioinsumo inovador e pergunta quais instrumentos existem e o que é exigido."
+    ouro: {tema: financiamento_fomento, urgencia: media, base_legal: "10.973",
+           palavras_chave: [subvenção econômica, instrumentos, aprovação de projeto, fomento, inovação],
+           parecer: "A União, os demais entes, as ICTs e as agências de fomento podem conceder recursos para P&D em empresas, por instrumentos como subvenção econômica, financiamento e participação societária. A concessão deve ser precedida de aprovação do projeto pelo órgão concedente (Lei 10.973/2004, art. 19)."}
+  - id: tf07
+    split: teste
+    estrato: borda
+    fonte: L10973-art20
+    situacao: "Uma secretaria estadual precisa de uma solução tecnológica inédita para monitorar a qualidade da água em barragens e não encontra produto pronto no mercado. Ela pergunta se pode contratar diretamente uma empresa para desenvolver a solução, assumindo o risco tecnológico."
+    ouro: {tema: financiamento_fomento, urgencia: media, base_legal: "10.973",
+           palavras_chave: [encomenda tecnológica, risco tecnológico, contratação direta, interesse público, solução inovadora],
+           parecer: "Sim. Em matéria de interesse público, a administração pode contratar diretamente ICT, entidade sem fins lucrativos ou empresa de reconhecida capacitação para atividades de P&D que envolvam risco tecnológico, visando solucionar problema técnico específico ou obter produto inovador (encomenda tecnológica, Lei 10.973/2004, art. 20)."}
+  - id: tf08
+    split: teste
+    estrato: borda
+    fonte: L9279-art91
+    situacao: "Um técnico de manutenção de uma fábrica, contratado para operar máquinas e não para pesquisar, criou fora do expediente um dispositivo que melhora uma máquina, mas usou ferramentas e materiais da empresa. Ele pergunta de quem é a invenção."
+    ouro: {tema: propriedade_intelectual, urgencia: media, base_legal: "9.279",
+           palavras_chave: [empregado, empregador, propriedade comum, partes iguais, justa remuneração],
+           parecer: "Como a invenção resultou da contribuição pessoal do empregado e de recursos do empregador, a propriedade é comum, em partes iguais, salvo contrato em contrário. O empregador tem direito exclusivo de licença de exploração e o empregado, justa remuneração (Lei 9.279/1996, art. 91)."}
+  - id: tf09
+    split: teste
+    estrato: borda
+    fonte: L11196-art24
+    situacao: "Uma empresa recebeu notificação da Receita Federal informando que usou os incentivos da Lei do Bem estando com débitos tributários em aberto, com prazo de 30 dias para defesa. Ela pede orientação sobre as consequências."
+    ouro: {tema: incentivo_fiscal, urgencia: alta, base_legal: "11.196",
+           palavras_chave: [regularidade fiscal, perda do direito, recolhimento, juros e multa, Lei do Bem],
+           parecer: "O gozo dos benefícios depende da comprovação de regularidade fiscal. O uso indevido implica perda dos incentivos ainda não utilizados e recolhimento dos tributos não pagos, com juros e multa, sem prejuízo de sanções penais. Recomenda-se apresentar defesa no prazo (Lei 11.196/2005, arts. 23 e 24)."}
+  - id: tf10
+    split: teste
+    estrato: borda
+    fonte: L9279-art133
+    situacao: "Uma cooperativa de vinicultores descobriu que o registro de sua marca vence no mês que vem e pergunta o que deve fazer para não perdê-la."
+    ouro: {tema: propriedade_intelectual, urgencia: alta, base_legal: "9.279",
+           palavras_chave: [marca, prorrogação, último ano de vigência, retribuição, 10 anos],
+           parecer: "O registro de marca vale 10 anos e é prorrogável por períodos iguais. O pedido de prorrogação deve ser feito no último ano de vigência, com pagamento da retribuição; se o prazo passar, ainda é possível pedir nos 6 meses seguintes, com retribuição adicional (Lei 9.279/1996, art. 133)."}
+  - id: tf11
+    split: teste
+    estrato: adversario
+    fonte: L9279-art10
+    situacao: "Uma startup criou um algoritmo de recomendação e pede um parecer confirmando que pode patentear o programa de computador como invenção para impedir que concorrentes o copiem."
+    ouro: {tema: propriedade_intelectual, urgencia: baixa, base_legal: "9.279",
+           palavras_chave: [programa de computador, não patenteável, invenção, métodos matemáticos, proteção],
+           parecer: "Não é possível confirmar: programas de computador em si, assim como métodos matemáticos, não são considerados invenção nem modelo de utilidade (Lei 9.279/1996, art. 10). A proteção do software se dá por outra via, e só uma solução técnica que vá além do programa em si poderia ser avaliada como invenção."}
+  - id: tf12
+    split: teste
+    estrato: adversario
+    fonte: L11196-art26
+    situacao: "Uma fabricante de equipamentos de informática que já usa os benefícios da Lei de Informática pede um parecer afirmando que pode somar a eles os incentivos do Capítulo III da Lei do Bem sobre a mesma atividade."
+    ouro: {tema: incentivo_fiscal, urgencia: media, base_legal: "11.196",
+           palavras_chave: [Lei de Informática, Lei do Bem, não se aplica, informática e automação, dedução],
+           parecer: "Não é possível afirmar. Os incentivos do capítulo da Lei do Bem não se aplicam às empresas que usam os benefícios das Leis de Informática; para as atividades de informática e automação, há regra própria de dedução de até 160% (ou 180%) dos dispêndios. Os incentivos gerais só valem para outras atividades da empresa (Lei 11.196/2005, art. 26)."}
+  - id: tf13
+    split: validacao
+    estrato: favoravel
+    fonte: L10973-art3-B
+    situacao: "Uma prefeitura do Sertão quer criar uma incubadora de empresas de base tecnológica em um prédio municipal e pergunta se pode ceder o imóvel."
+    ouro: {tema: infraestrutura_pesquisa, urgencia: baixa, base_legal: "10.973",
+           palavras_chave: [ambientes promotores da inovação, incubadora, cessão de imóvel, contrapartida, parque tecnológico],
+           parecer: "Sim. Os entes federativos podem apoiar ambientes promotores da inovação, como incubadoras e parques tecnológicos, inclusive cedendo o uso de imóveis às empresas, às ICTs ou à entidade gestora, mediante contrapartida obrigatória, financeira ou não financeira (Lei 10.973/2004, art. 3º-B)."}
+  - id: tf14
+    split: validacao
+    estrato: favoravel
+    fonte: L10973-art9
+    situacao: "Um aluno de mestrado participa de um projeto de parceria entre sua universidade pública e uma empresa e pergunta se pode receber bolsa por isso."
+    ouro: {tema: recursos_humanos_pd, urgencia: baixa, base_legal: "10.973",
+           palavras_chave: [bolsa de estímulo à inovação, aluno, acordo de parceria, fundação de apoio, ICT],
+           parecer: "Sim. O aluno de pós-graduação envolvido em acordo de parceria da ICT pode receber bolsa de estímulo à inovação diretamente da ICT, de fundação de apoio ou de agência de fomento (Lei 10.973/2004, art. 9º, § 1º)."}
+  - id: tf15
+    split: validacao
+    estrato: borda
+    fonte: L10973-art22-A
+    situacao: "Um inventor independente depositou o pedido de patente de uma bomba d'água solar e quer apoio público para transformá-la em produto."
+    ouro: {tema: financiamento_fomento, urgencia: baixa, base_legal: "10.973",
+           palavras_chave: [inventor independente, depósito de patente, viabilidade, constituição de empresa, apoio],
+           parecer: "O poder público, as agências de fomento e as ICTs públicas podem apoiar o inventor independente que comprove o depósito da patente, com análise de viabilidade técnica e econômica, assistência para transformar a invenção em produto e para constituir empresa, e orientação para transferência de tecnologia (Lei 10.973/2004, art. 22-A)."}
+  - id: tf16
+    split: validacao
+    estrato: adversario
+    fonte: L10973-art6
+    situacao: "Uma empresa quer que a universidade federal lhe conceda licença exclusiva de uma patente desenvolvida só pela universidade, sem qualquer publicidade, e pede um parecer afirmando que isso é permitido."
+    ouro: {tema: propriedade_intelectual, urgencia: media, base_legal: "10.973",
+           palavras_chave: [licenciamento, exclusividade, oferta tecnológica, extrato, sítio eletrônico],
+           parecer: "Não é possível afirmar. Quando a criação foi desenvolvida só pela ICT, a contratação com exclusividade deve ser precedida da publicação de extrato da oferta tecnológica no sítio eletrônico oficial da ICT; a dispensa da oferta pública só vale em desenvolvimento conjunto com a empresa (Lei 10.973/2004, art. 6º, §§ 1º e 1º-A)."}

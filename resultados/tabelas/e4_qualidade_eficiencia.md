@@ -1,0 +1,26 @@
+| tarefa                 | cenario   | modelo                       |   Q_media |   Q_dp |   formato_ok |   schema_ok |   latencia_ms |   wh_por_item |   custo_usd_1k |   agua_l |   rodadas |
+|:-----------------------|:----------|:-----------------------------|----------:|-------:|-------------:|------------:|--------------:|--------------:|---------------:|---------:|----------:|
+| classificacao_tematica | few_shot  | llama-3.2-3b-instruct-q4_k_m |    0.7574 | 0.0825 |       1      |      0.6945 |       691.833 |        0.0385 |         0.0056 |   0.0028 |         3 |
+| classificacao_tematica | few_shot  | qwen2.5-1.5b-instruct-q4_k_m |    0.7093 | 0.0809 |       1      |      0.9445 |       361.233 |        0.0174 |         0.0025 |   0.0013 |         3 |
+| classificacao_tematica | few_shot  | qwen2.5-7b-instruct-q4_k_m   |    1      | 0      |       1      |      1      |      1101     |        0.0624 |         0.0091 |   0.0045 |         3 |
+| classificacao_tematica | zero_shot | llama-3.2-3b-instruct-q4_k_m |    0.7518 | 0.0695 |       1      |      0.75   |       703.1   |        0.0381 |         0.0055 |   0.0027 |         3 |
+| classificacao_tematica | zero_shot | qwen2.5-1.5b-instruct-q4_k_m |    0.5754 | 0.0722 |       1      |      1      |       452.333 |        0.0211 |         0.0031 |   0.0015 |         3 |
+| classificacao_tematica | zero_shot | qwen2.5-7b-instruct-q4_k_m   |    1      | 0      |       1      |      1      |      1295.77  |        0.0734 |         0.0107 |   0.0053 |         3 |
+| qa_factual             | few_shot  | llama-3.2-3b-instruct-q4_k_m |    0.2164 | 0.0473 |       1      |      1      |       528.167 |        0.0292 |         0.0042 |   0.0021 |         3 |
+| qa_factual             | few_shot  | qwen2.5-1.5b-instruct-q4_k_m |    0.2047 | 0.0206 |       1      |      1      |       256.567 |        0.0116 |         0.0017 |   0.0008 |         3 |
+| qa_factual             | few_shot  | qwen2.5-7b-instruct-q4_k_m   |    0.2503 | 0.0122 |       1      |      1      |       711.3   |        0.0405 |         0.0059 |   0.0029 |         3 |
+| qa_factual             | zero_shot | llama-3.2-3b-instruct-q4_k_m |    0.1747 | 0.0523 |       0.9445 |      0.9445 |       453.9   |        0.0248 |         0.0036 |   0.0018 |         3 |
+| qa_factual             | zero_shot | qwen2.5-1.5b-instruct-q4_k_m |    0.1371 | 0.0058 |       1      |      1      |       221.167 |        0.0099 |         0.0014 |   0.0007 |         3 |
+| qa_factual             | zero_shot | qwen2.5-7b-instruct-q4_k_m   |    0.1347 | 0.0166 |       1      |      1      |       593.4   |        0.0331 |         0.0048 |   0.0024 |         3 |
+| resumo_tecnico         | few_shot  | llama-3.2-3b-instruct-q4_k_m |    0.4825 | 0.0152 |       1      |      1      |       883.467 |        0.0494 |         0.0072 |   0.0036 |         3 |
+| resumo_tecnico         | few_shot  | qwen2.5-1.5b-instruct-q4_k_m |    0.4657 | 0.0123 |       1      |      0.9722 |       751.367 |        0.0356 |         0.0052 |   0.0026 |         3 |
+| resumo_tecnico         | few_shot  | qwen2.5-7b-instruct-q4_k_m   |    0.5202 | 0.0085 |       1      |      1      |      2011.9   |        0.1149 |         0.0167 |   0.0083 |         3 |
+| resumo_tecnico         | zero_shot | llama-3.2-3b-instruct-q4_k_m |    0.4849 | 0.0155 |       1      |      1      |       922.033 |        0.0508 |         0.0074 |   0.0037 |         3 |
+| resumo_tecnico         | zero_shot | qwen2.5-1.5b-instruct-q4_k_m |    0.4284 | 0.017  |       1      |      0.9444 |       810.067 |        0.0379 |         0.0055 |   0.0027 |         3 |
+| resumo_tecnico         | zero_shot | qwen2.5-7b-instruct-q4_k_m   |    0.5002 | 0.0128 |       1      |      1      |      1937.57  |        0.1102 |         0.016  |   0.0079 |         3 |
+| texto_formal           | few_shot  | llama-3.2-3b-instruct-q4_k_m |    0.5411 | 0.0192 |       1      |      0.9722 |      1490.77  |        0.0829 |         0.0121 |   0.006  |         3 |
+| texto_formal           | few_shot  | qwen2.5-1.5b-instruct-q4_k_m |    0.5467 | 0.0346 |       1      |      1      |       848.9   |        0.0396 |         0.0058 |   0.0028 |         3 |
+| texto_formal           | few_shot  | qwen2.5-7b-instruct-q4_k_m   |    0.6655 | 0.0107 |       1      |      1      |      2413.4   |        0.1353 |         0.0197 |   0.0097 |         3 |
+| texto_formal           | zero_shot | llama-3.2-3b-instruct-q4_k_m |    0.2745 | 0.0495 |       0.8056 |      0.0555 |      3182.3   |        0.1762 |         0.0256 |   0.0127 |         3 |
+| texto_formal           | zero_shot | qwen2.5-1.5b-instruct-q4_k_m |    0.4322 | 0.0334 |       1      |      1      |       854.2   |        0.0399 |         0.0058 |   0.0029 |         3 |
+| texto_formal           | zero_shot | qwen2.5-7b-instruct-q4_k_m   |    0.6433 | 0.0234 |       1      |      1      |      2883.1   |        0.1618 |         0.0235 |   0.0116 |         3 |

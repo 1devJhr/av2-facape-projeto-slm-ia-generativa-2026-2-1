@@ -12,3 +12,5 @@ Registre toda decisão e todo desvio do protocolo: data, quem, o que, por quê e
 | 2026-12-04 | Grupo | Corpus coletado (5 atos, 523 artigos) e splits gerados (48 de teste e 16 de validação) | E2 | Splits validados: contagens, estratos e vazamento |
 | 2026-12-04 | Grupo | Vazamento detectado entre rs06 (art. 108 da LPI) e rs13 (art. 133 da LPI): 35 de 82 8-gramas em comum | Texto de prorrogação quase idêntico | rs13 trocado pelo art. 18 da Lei do Bem |
 | 2026-12-04 | Grupo | `texto_formal` na E4 usa métrica automática (schema, tema, urgência, palavras-chave e base legal); a rubrica humana entra na E6 | A E4 precisa de Q automático para as 72 rodadas | Registrado em `metrica_qualidade` no runs.csv |
+| 2026-12-04 | Grupo | E4 executada: 72 rodadas, sem falhas, com 51,6 Wh no total | Matriz zero/few-shot completa | Tabelas e figuras geradas por `scripts/gerar_tabelas_e4.py` |
+| 2026-12-04 | Grupo | Observação: Llama-3.2-3B no zero-shot devolve `palavras_chave` como string (schema inválido em 94% dos itens de texto formal) | Comportamento do modelo; a nova tentativa não corrige | Mantido como resultado (schema estrito do protocolo); few-shot corrige (97%) |

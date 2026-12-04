@@ -10,6 +10,9 @@ Pergunta: um SLM local (1,5B–3B, quantizado) com few-shot, RAG ou LoRA alcanç
 - [Proposta](docs/proposta.md)
 - [Protocolo congelado](docs/protocolo.md)
 - [Diário experimental](docs/diario-experimental.md)
+- [Dicionário de dados](docs/dicionario-de-dados.md)
+- [Resultados da E4](docs/resultados-e4.md)
+- [Passagem E5–E8](docs/passagem-e5-e8.md)
 - Configs: [experimento](configs/experimento-base.yaml) · [modelos](configs/modelos.yaml) · [perfis GUS](configs/gus-perfis.yaml)
 
 ## Estrutura
@@ -36,14 +39,31 @@ pip install -r requirements.txt
 cp .env.example .env           # ajuste os caminhos dos modelos e do llama.cpp
 ```
 
+### Modelos e llama.cpp (fora do Git)
+
+1. Baixe o llama.cpp `b12991` para Windows com CUDA 13.5 (`llama-b12991-bin-win-cuda-13.5-x64.zip` + `cudart-llama-bin-win-cuda-13.5-x64.zip`) em https://github.com/ggml-org/llama.cpp/releases e extraia os dois na pasta de `LABIA_DIR_LLAMA`.
+2. Baixe os 3 GGUF listados em [configs/modelos.yaml](configs/modelos.yaml) para `LABIA_DIR_MODELOS` e confira o SHA-256.
+
+## Reprodução
+
+```bash
+python scripts/coletar_corpus.py          # E2: baixa os atos para dados/bruto/
+python scripts/processar_corpus.py        # E2: limpa e segmenta -> dados/processado/artigos.csv
+python scripts/construir_splits.py        # E2: gera e valida dados/splits/
+python -m src.executar_rodadas --cenarios zero_shot few_shot   # E4: 72 rodadas -> experiments/runs.csv
+python scripts/gerar_tabelas_e4.py        # E4: tabelas e figuras a partir do runs.csv
+```
+
+O executor é retomável: rodadas já registradas com `status=ok` são puladas. Teste de fumaça sem gravar: `python -m src.executar_rodadas --modelos qwen2.5-1.5b-instruct-q4_k_m --seeds 13 --limite-itens 2`.
+
 ## Status das entregas
 
 | Entrega | Status |
 |---------|--------|
 | E1 — Proposta e protocolo | em revisão (falta congelar data e fatores de eficiência) |
-| E2 — Corpus, splits e dicionário | pendente |
-| E3 — Prompts, inferência e métricas | pendente |
-| E4 — Baseline + SLMs zero/few-shot | pendente |
+| E2 — Corpus, splits e dicionário | pronto |
+| E3 — Prompts, inferência e métricas | pronto |
+| E4 — Baseline + SLMs zero/few-shot | pronto: 72 rodadas, ver [resultados](docs/resultados-e4.md) |
 | E5 — RAG + ablação | pendente |
 | E6 — LoRA/QLoRA + avaliação humana | pendente |
 | E7 — Energia, custo, água, GUS, estatística | pendente |

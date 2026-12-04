@@ -68,7 +68,7 @@ Comparar 3 modelos locais (1 modelo maior de referência, 7B, e 2 SLMs de 1,5B e
 | RAG | embedder `bge-m3` local, chunk de 400 tokens com 15% de sobreposição, top-k = 3, cosseno sobre vetores normalizados |
 | LoRA | QLoRA 4-bit, r = 16, α = 32, dropout 0,05, 2 épocas, lr 2e-4, só no SLM; adaptador fora do Git |
 
-Os prompts são versionados em `prompts/` (`<tarefa>_<cenario>_v<N>.txt`). A versão do prompt entra em cada linha do `runs.csv`.
+Os prompts são versionados em `prompts/<tarefa>_v<N>.txt`. Zero-shot e few-shot usam o mesmo system prompt; o few-shot acrescenta 3 pares user/assistant da validação (ids em `configs/experimento-base.yaml`). A versão do prompt entra em cada linha do `runs.csv`. Se a saída JSON for inválida, há 1 nova tentativa com mensagem de correção; tokens e latência das duas tentativas são somados.
 
 ## 6. Eficiência: energia, custo, latência e água
 

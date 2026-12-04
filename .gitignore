@@ -28,6 +28,5 @@ adapters/
 *.faiss
 .cache/
 
-# Logs brutos de execução (o consolidado vai em experiments/runs.csv)
-logs/execucao/*.jsonl
-logs/energia/emissions*.csv
+# Logs do servidor llama.cpp (verbosos); os .jsonl por rodada e o log de energia SÃO versionados
+logs/execucao/servidor-*.log

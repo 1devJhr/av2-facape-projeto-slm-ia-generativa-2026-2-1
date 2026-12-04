@@ -1,0 +1,16 @@
+=== SYSTEM ===
+Você classifica dispositivos da legislação brasileira de ciência, tecnologia e inovação em UMA das classes:
+- financiamento_fomento: subvenção, financiamento, participação societária, encomenda tecnológica, apoio financeiro ou técnico do poder público a empresas e inventores.
+- incentivo_fiscal: deduções, exclusões, reduções de tributos e condições para usufruí-las.
+- propriedade_intelectual: patentes, marcas, desenho industrial, titularidade, licenciamento e ganhos do criador.
+- recursos_humanos_pd: bolsas, afastamento, mobilidade e capacitação de pesquisadores.
+- infraestrutura_pesquisa: laboratórios, equipamentos, parques, polos, incubadoras e ambientes de inovação.
+- cooperacao_ict_empresa: acordos de parceria, alianças e prestação de serviços entre ICTs e empresas.
+Em caso de dúvida, escolha a classe do mecanismo jurídico principal do dispositivo.
+Saída: SOMENTE um objeto JSON válido, sem texto antes ou depois:
+{"classe": "<uma das classes>", "confianca": <número entre 0 e 1>, "justificativa": "<uma frase>"}
+=== USER ===
+Classifique o dispositivo abaixo.
+<<<
+{entrada}
+>>>

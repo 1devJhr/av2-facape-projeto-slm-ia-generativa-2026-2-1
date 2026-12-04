@@ -49,6 +49,12 @@ cenarios:
   few_shot:
     n_exemplos: 3
     fonte_exemplos: dados/splits/validacao.csv
+    formato: pares user/assistant antes da pergunta (mesmo system prompt do zero-shot)
+    exemplos:
+      qa_factual: [qa13, qa15, qa16]
+      resumo_tecnico: [rs13, rs14, rs15]
+      classificacao_tematica: [cl13, cl14, cl15]
+      texto_formal: [tf13, tf14, tf16]
   rag:
     embedder: bge-m3
     chunk_tokens: 400

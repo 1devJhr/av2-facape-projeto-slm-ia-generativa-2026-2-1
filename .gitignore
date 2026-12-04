@@ -1,0 +1,33 @@
+# Segredos
+.env
+*.key
+
+# Ambiente
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Dados brutos NUNCA vão para o Git (bloqueador do checklist)
+dados/bruto/*
+!dados/bruto/.gitkeep
+
+# Pesos de modelo (bloqueador do checklist)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+modelos/
+adapters/
+
+# Índices vetoriais e caches pesados
+*.npy
+*.faiss
+.cache/
+
+# Logs brutos de execução (o consolidado vai em experiments/runs.csv)
+logs/execucao/*.jsonl
+logs/energia/emissions*.csv

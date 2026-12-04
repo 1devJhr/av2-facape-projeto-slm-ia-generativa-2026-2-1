@@ -1,0 +1,28 @@
+# GreenUtilityScore: GUS = a*Q - b*E_norm - c*C_norm - d*L_norm
+# Os pesos de cada perfil DEVEM somar 1.0 (bloqueador do checklist).
+# E, C e L são normalizados por min-max sobre o MESMO conjunto de referência em todos os perfis.
+normalizacao:
+  metodo: min_max
+  conjunto_referencia: todas_as_rodadas_da_mesma_tarefa  # 3 modelos x 4 cenarios
+  q_renormaliza: false
+
+perfis:
+  qualidade:
+    a: 0.70
+    b: 0.10
+    c: 0.10
+    d: 0.10
+  economico:
+    a: 0.50
+    b: 0.20
+    c: 0.20
+    d: 0.10
+  instituicao_orcamento_restrito:
+    a: 0.35
+    b: 0.25
+    c: 0.30
+    d: 0.10
+
+sensibilidade:
+  delta: 0.10
+  renormalizar_demais: true

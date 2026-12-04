@@ -1,0 +1,31 @@
+# Modelos do benchmark. Pesos GGUF NUNCA vão para o Git: só repositório, arquivo e hash.
+modelos:
+  - id: gpt-4o-mini
+    papel: baseline_grande
+    trilha: api
+    provedor: openai
+    variavel_ambiente_chave: OPENAI_API_KEY
+
+  - id: qwen2.5-1.5b-instruct-q4_k_m
+    papel: slm
+    trilha: local
+    backend: llama.cpp (llama-server, API compatível com OpenAI)
+    origem_hf: Qwen/Qwen2.5-1.5B-Instruct-GGUF
+    arquivo: qwen2.5-1.5b-instruct-q4_k_m.gguf
+    sha256: "TODO"
+    parametros: 1.5e9
+    licenca: Apache-2.0
+    contexto: 4096
+    threads: 3
+
+  - id: llama-3.2-3b-instruct-q4_k_m
+    papel: slm
+    trilha: local
+    backend: llama.cpp (llama-server, API compatível com OpenAI)
+    origem_hf: bartowski/Llama-3.2-3B-Instruct-GGUF
+    arquivo: Llama-3.2-3B-Instruct-Q4_K_M.gguf
+    sha256: "TODO"
+    parametros: 3.2e9
+    licenca: Llama 3.2 Community License
+    contexto: 4096
+    threads: 3

@@ -1,0 +1,1 @@
+run_id,timestamp,protocolo_versao,config_versao,prompt_versao,modelo,tarefa,cenario,seed,repeticao,n_itens,n_in_total,n_out_total,formato_ok_taxa,schema_ok_taxa,qualidade,metrica_qualidade,latencia_ms_media,energia_kwh,custo_usd_1k,agua_l,hardware,status,observacao

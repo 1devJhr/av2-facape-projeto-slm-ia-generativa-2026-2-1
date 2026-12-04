@@ -1,0 +1,89 @@
+# Configuração congelada do benchmark — espelha docs/protocolo.md v1.0.0
+projeto:
+  nome: slms-sustentaveis-ods9-pd-inovacao
+  versao: 1.0.0
+  protocolo_versao: 1.0.0
+  idioma: pt-BR
+  ods: "9.5"
+
+reprodutibilidade:
+  seeds: [13, 29, 47]
+  repeticoes_por_cenario: 3
+  bootstrap_reamostragens: 10000
+  bootstrap_seed: 13
+
+geracao:
+  temperatura: 0.2
+  top_p: 0.9
+  max_tokens_resposta: 512
+  retries_formato: 1
+
+tarefas:
+  - id: qa_factual
+    metrica: f1_tokens
+    metrica_secundaria: fidelidade
+    formato: json
+    schema: [resposta, fonte]
+  - id: resumo_tecnico
+    metrica: rouge_l_f
+    max_palavras: 120
+    formato: texto
+  - id: classificacao_tematica
+    metrica: macro_f1
+    formato: json
+    schema: [classe, confianca, justificativa]
+    classes:
+      - financiamento_fomento
+      - incentivo_fiscal
+      - propriedade_intelectual
+      - recursos_humanos_pd
+      - infraestrutura_pesquisa
+      - cooperacao_ict_empresa
+  - id: texto_formal
+    metrica: rubrica_humana_norm
+    formato: json
+    schema: [parecer, tema, urgencia, palavras_chave]
+
+cenarios:
+  zero_shot: {}
+  few_shot:
+    n_exemplos: 3
+    fonte_exemplos: dados/splits/validacao.csv
+  rag:
+    embedder: bge-m3
+    chunk_tokens: 400
+    sobreposicao: 0.15
+    top_k: 3
+    similaridade: cosseno_normalizado
+  lora:
+    metodo: qlora_4bit
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    epocas: 2
+    lr: 2.0e-4
+    fonte_treino: dados/splits/treino.csv
+
+splits:
+  teste: {arquivo: dados/splits/teste.csv, itens_por_tarefa: 12, total: 48}
+  validacao: {arquivo: dados/splits/validacao.csv, itens_por_tarefa: 4}
+  treino: {arquivo: dados/splits/treino.csv}
+  estratos: {favoravel: 6, borda: 4, adversario: 2}
+
+# Fatores de eficiência: TODO preencher valor + fonte + data antes de congelar.
+eficiencia:
+  energia:
+    local: {metodo: codecarbon_offline, pais: BRA}
+    api: {wh_por_1k_tokens: null, fonte: "TODO", data: "TODO"}
+  custo:
+    api_precos_usd_por_1m_tokens: {modelo: gpt-4o-mini, entrada: null, saida: null, fonte: "TODO", data: "TODO"}
+    tarifa_eletrica_brl_kwh: {valor: null, fonte: "TODO (distribuidora local)", data: "TODO"}
+    cotacao_usd_brl: {valor: null, fonte: "TODO (PTAX Banco Central)", data: "TODO"}
+  agua:
+    local: {pue: 1.0, wue_fonte_l_kwh: null, fonte: "TODO"}
+    api: {pue: null, wue_site_l_kwh: null, wue_fonte_l_kwh: null, fonte: "TODO"}
+
+saida:
+  runs_csv: experiments/runs.csv
+  logs_execucao: logs/execucao/
+  logs_energia: logs/energia/

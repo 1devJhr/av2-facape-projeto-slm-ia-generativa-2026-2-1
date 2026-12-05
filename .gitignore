@@ -30,3 +30,6 @@ adapters/
 
 # Logs do servidor llama.cpp (verbosos); os .jsonl por rodada e o log de energia SÃO versionados
 logs/execucao/servidor-*.log
+
+# Testes de fumaça (--limite-itens): logs locais, nunca versionados
+logs/fumaca/

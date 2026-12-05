@@ -6,6 +6,10 @@ Uso (E4 = zero_shot e few_shot, 3 modelos x 4 tarefas x 2 cenários x 3 seeds = 
 Cada rodada processa todos os itens de teste da tarefa. Saídas item a item vão para
 logs/execucao/<run_id>.jsonl e a energia (CodeCarbon) para logs/energia/.
 Rodadas com status ok já presentes no runs.csv são puladas (retomável).
+
+Teste de fumaça (--limite-itens N): não grava no runs.csv e manda todos os logs
+(energia, execução e servidor) para logs/fumaca/, que fica fora do Git. Assim os
+logs oficiais só recebem rodadas completas, medidas na máquina de referência.
 """
 from __future__ import annotations
 
@@ -82,10 +86,10 @@ def processar_item(cli, tarefa: str, item: dict, exemplos: list[dict], seed: int
 
 
 def executar_rodada(cli, modelo: str, tarefa: str, cenario: str, seed: int, rep: int,
-                    itens: list[dict], exemplos: list[dict], cfg: dict) -> dict:
+                    itens: list[dict], exemplos: list[dict], cfg: dict, dir_logs: Path) -> dict:
     ts = datetime.now(timezone.utc)
     run_id = f"{ts:%Y%m%dT%H%M%S}-{modelo.split('-instruct')[0]}-{tarefa}-{cenario}-s{seed}"
-    dir_energia = RAIZ / "logs" / "energia"
+    dir_energia = dir_logs / "energia"
     dir_energia.mkdir(parents=True, exist_ok=True)
     tracker = OfflineEmissionsTracker(
         country_iso_code=cfg["eficiencia"]["energia"]["pais"], project_name=run_id,
@@ -99,7 +103,7 @@ def executar_rodada(cli, modelo: str, tarefa: str, cenario: str, seed: int, rep:
         tracker.stop()
     energia = float(tracker.final_emissions_data.energy_consumed)
 
-    log = RAIZ / "logs" / "execucao" / f"{run_id}.jsonl"
+    log = dir_logs / "execucao" / f"{run_id}.jsonl"
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("w", encoding="utf-8") as f:
         for r in resultados:
@@ -136,7 +140,8 @@ def main() -> None:
     ap.add_argument("--modelos", nargs="*", help="ids de configs/modelos.yaml (padrão: todos)")
     ap.add_argument("--tarefas", nargs="*")
     ap.add_argument("--seeds", nargs="*", type=int)
-    ap.add_argument("--limite-itens", type=int, help="só para teste de fumaça (não grava runs.csv)")
+    ap.add_argument("--limite-itens", type=int,
+                    help="só para teste de fumaça: não grava runs.csv e manda os logs para logs/fumaca/")
     args = ap.parse_args()
 
     load_dotenv(RAIZ / ".env")
@@ -149,6 +154,9 @@ def main() -> None:
     tarefas = args.tarefas or [t["id"] for t in cfg["tarefas"]]
     modelos = [m for m in cfg_mod["modelos"] if not args.modelos or m["id"] in args.modelos]
     feitas = rodadas_feitas()
+    dir_logs = RAIZ / "logs" / "fumaca" if args.limite_itens else RAIZ / "logs"
+    if args.limite_itens:
+        print(f"teste de fumaça: nada vai para o runs.csv; logs em {dir_logs.relative_to(RAIZ)}/")
 
     for m in modelos:
         pendentes = [(t, c, s) for t in tarefas for c in args.cenarios for s in seeds
@@ -157,7 +165,7 @@ def main() -> None:
             print(f"[{m['id']}] nada pendente")
             continue
         caminho = str(Path(os.environ["LABIA_DIR_MODELOS"]) / m["arquivo"])
-        log_srv = RAIZ / "logs" / "execucao" / f"servidor-{m['id']}.log"
+        log_srv = dir_logs / "execucao" / f"servidor-{m['id']}.log"
         with ServidorLlama(os.environ["LABIA_DIR_LLAMA"], caminho, cfg_mod["llama_cpp"], log_srv):
             cli = cliente()
             for tarefa, cenario, seed in pendentes:
@@ -165,7 +173,8 @@ def main() -> None:
                 ids_ex = cfg["cenarios"]["few_shot"]["exemplos"][tarefa] if cenario == "few_shot" else []
                 exemplos = [val[i] for i in ids_ex]
                 rep = seeds.index(seed) + 1 if seed in seeds else 0
-                linha = executar_rodada(cli, m["id"], tarefa, cenario, seed, rep, itens, exemplos, cfg)
+                linha = executar_rodada(cli, m["id"], tarefa, cenario, seed, rep, itens, exemplos, cfg,
+                                        dir_logs)
                 print(f"[{m['id']}] {tarefa:24s} {cenario:9s} seed={seed} Q={linha['qualidade']:.3f} "
                       f"fmt={linha['formato_ok_taxa']:.2f} lat={linha['latencia_ms_media']:.0f}ms "
                       f"E={float(linha['energia_kwh']) * 1000:.2f}Wh", flush=True)

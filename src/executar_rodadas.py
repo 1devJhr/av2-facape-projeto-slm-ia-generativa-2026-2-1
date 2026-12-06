@@ -4,6 +4,8 @@ Uso (E4 = zero_shot e few_shot, 3 modelos x 4 tarefas x 2 cenários x 3 seeds = 
     python -m src.executar_rodadas --cenarios zero_shot few_shot
 Uso (E5 = rag, 3 x 4 x 1 x 3 = 36 rodadas; o cenário rag roda sozinho):
     python -m src.executar_rodadas --cenarios rag
+Uso (E6 = lora, 36 rodadas; roda sozinho porque o servidor sobe com --lora):
+    python -m src.executar_rodadas --cenarios lora
 
 Cada rodada processa todos os itens de teste da tarefa. Saídas item a item vão para
 logs/execucao/<run_id>.jsonl e a energia (CodeCarbon) para logs/energia/.
@@ -16,6 +18,10 @@ logs oficiais só recebem rodadas completas, medidas na máquina de referência.
 Cenário rag: um segundo llama-server (bge-m3, --embedding) fica no ar durante as rodadas.
 O índice é montado uma vez antes delas (fora da medição); a recuperação de cada item
 entra na latência e na energia da rodada. Parâmetros em configs/experimento-base.yaml.
+
+Cenário lora: o llama-server de cada modelo sobe com --lora <adaptador GGUF> (bloco
+`adaptadores` de configs/modelos.yaml, pasta LABIA_DIR_ADAPTERS no .env). O prompt é o
+mesmo do zero-shot, igual ao usado no treino (dados/splits/treino_chat.jsonl).
 """
 from __future__ import annotations
 
@@ -103,7 +109,8 @@ def processar_item(cli, tarefa: str, item: dict, exemplos: list[dict], seed: int
 
 def executar_rodada(cli, modelo: str, tarefa: str, cenario: str, seed: int, rep: int,
                     itens: list[dict], exemplos: list[dict], cfg: dict, dir_logs: Path,
-                    recuperador: rag.Recuperador | None = None, modelo_ctx: str | None = None) -> dict:
+                    recuperador: rag.Recuperador | None = None, modelo_ctx: str | None = None,
+                    adapter: str | None = None) -> dict:
     ts = datetime.now(timezone.utc)
     run_id = f"{ts:%Y%m%dT%H%M%S}-{modelo.split('-instruct')[0]}-{tarefa}-{cenario}-s{seed}"
     dir_energia = dir_logs / "energia"
@@ -143,6 +150,8 @@ def executar_rodada(cli, modelo: str, tarefa: str, cenario: str, seed: int, rep:
         acerto = mean(acertos) if acertos else float("nan")
         obs += (f";k={crag['top_k']};chunk={crag['chunk_tokens']};rerank={'sim' if crag['reranking'] else 'nao'}"
                 f";acerto_fonte={acerto:.3f}")
+    if adapter:
+        obs += f";adapter={adapter}"
     return {
         "run_id": run_id, "timestamp": ts.isoformat(timespec="seconds"),
         "protocolo_versao": cfg["projeto"]["protocolo_versao"], "config_versao": cfg["projeto"]["versao"],
@@ -196,6 +205,8 @@ def main() -> None:
     if "rag" in args.cenarios and len(args.cenarios) > 1:
         ap.error("rode o cenário rag sozinho (--cenarios rag): o servidor do embedder fica no ar "
                  "durante as rodadas e entraria na energia dos outros cenários")
+    if "lora" in args.cenarios and len(args.cenarios) > 1:
+        ap.error("rode o cenário lora sozinho (--cenarios lora): o servidor do modelo sobe com o adaptador")
 
     load_dotenv(RAIZ / ".env")
     logging.getLogger("codecarbon").setLevel(logging.ERROR)
@@ -225,7 +236,15 @@ def main() -> None:
                 continue
             caminho = str(Path(os.environ["LABIA_DIR_MODELOS"]) / m["arquivo"])
             log_srv = dir_logs / "execucao" / f"servidor-{m['id']}.log"
-            with ServidorLlama(os.environ["LABIA_DIR_LLAMA"], caminho, cfg_mod["llama_cpp"], log_srv):
+            extras, adapter = [], None
+            if "lora" in args.cenarios:
+                ad = (cfg_mod.get("adaptadores") or {}).get(m["id"])
+                if ad is None:
+                    raise SystemExit(f"sem adaptador LoRA para {m['id']} no bloco `adaptadores` de configs/modelos.yaml")
+                cam_ad = Path(os.environ["LABIA_DIR_ADAPTERS"]) / ad["arquivo"]
+                rag.conferir_sha256(cam_ad, ad["sha256"])
+                extras, adapter = ["--lora", str(cam_ad)], ad["arquivo"]
+            with ServidorLlama(os.environ["LABIA_DIR_LLAMA"], caminho, cfg_mod["llama_cpp"], log_srv, extras):
                 cli = cliente()
                 for tarefa, cenario, seed in pendentes:
                     itens = [r for r in teste if r["tarefa"] == tarefa][: args.limite_itens]
@@ -234,7 +253,7 @@ def main() -> None:
                     rep = seeds.index(seed) + 1 if seed in seeds else 0
                     rec = recuperador if cenario == "rag" else None
                     linha = executar_rodada(cli, m["id"], tarefa, cenario, seed, rep, itens, exemplos, cfg,
-                                            dir_logs, rec, modelo_ctx)
+                                            dir_logs, rec, modelo_ctx, adapter)
                     print(f"[{m['id']}] {tarefa:24s} {cenario:9s} seed={seed} Q={linha['qualidade']:.3f} "
                           f"fmt={linha['formato_ok_taxa']:.2f} lat={linha['latencia_ms_media']:.0f}ms "
                           f"E={float(linha['energia_kwh']) * 1000:.2f}Wh", flush=True)

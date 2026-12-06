@@ -14,6 +14,7 @@ modelos:
   - id: qwen2.5-7b-instruct-q4_k_m
     papel: baseline_grande
     origem_hf: bartowski/Qwen2.5-7B-Instruct-GGUF
+    origem_hf_base: Qwen/Qwen2.5-7B-Instruct          # pesos originais, usados no treino QLoRA (E6)
     arquivo: Qwen2.5-7B-Instruct-Q4_K_M.gguf
     sha256: 65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423
     parametros: 7.6e9
@@ -22,6 +23,7 @@ modelos:
   - id: qwen2.5-1.5b-instruct-q4_k_m
     papel: slm
     origem_hf: Qwen/Qwen2.5-1.5B-Instruct-GGUF
+    origem_hf_base: Qwen/Qwen2.5-1.5B-Instruct
     arquivo: qwen2.5-1.5b-instruct-q4_k_m.gguf
     sha256: 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
     parametros: 1.5e9
@@ -30,6 +32,7 @@ modelos:
   - id: llama-3.2-3b-instruct-q4_k_m
     papel: slm
     origem_hf: bartowski/Llama-3.2-3B-Instruct-GGUF
+    origem_hf_base: unsloth/Llama-3.2-3B-Instruct     # cópia aberta dos pesos oficiais (o repositório da Meta exige aceite)
     arquivo: Llama-3.2-3B-Instruct-Q4_K_M.gguf
     sha256: 6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff
     parametros: 3.2e9

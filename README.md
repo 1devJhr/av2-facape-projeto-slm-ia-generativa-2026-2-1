@@ -25,7 +25,8 @@ dados/        bruto/ (fora do Git), processado/, splits/
 docs/         proposta, protocolo, diário, dicionário de dados, RAG
 prompts/      prompts versionados por tarefa e cenário
 src/          inferência, métricas, GUS
-scripts/      geração de tabelas e figuras
+scripts/      geração de tabelas, figuras e do treino do LoRA
+notebooks/    treino QLoRA no Colab (E6)
 experiments/  runs.csv (uma linha por rodada)
 logs/         execucao/, energia/, custo/
 resultados/   metricas/, tabelas/, figuras/, avaliacao-humana/

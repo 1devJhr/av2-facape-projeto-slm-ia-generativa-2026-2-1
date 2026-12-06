@@ -1,0 +1,13 @@
+modelo,tarefa,latencia_ms_rag,latencia_ms_razao_vs_zero,latencia_ms_razao_vs_few,wh_por_item_rag,wh_por_item_razao_vs_zero,wh_por_item_razao_vs_few
+llama-3.2-3b-instruct-q4_k_m,classificacao_tematica,1360.1,1.93,1.97,0.0726,1.91,1.89
+llama-3.2-3b-instruct-q4_k_m,qa_factual,573.1,1.26,1.09,0.0299,1.21,1.02
+llama-3.2-3b-instruct-q4_k_m,resumo_tecnico,1291.8,1.4,1.46,0.0693,1.36,1.4
+llama-3.2-3b-instruct-q4_k_m,texto_formal,3932.6,1.24,2.64,0.2171,1.23,2.62
+qwen2.5-1.5b-instruct-q4_k_m,classificacao_tematica,639.2667,1.41,1.77,0.0301,1.43,1.73
+qwen2.5-1.5b-instruct-q4_k_m,qa_factual,363.6,1.64,1.42,0.0166,1.68,1.43
+qwen2.5-1.5b-instruct-q4_k_m,resumo_tecnico,1036.9667,1.28,1.38,0.0484,1.28,1.36
+qwen2.5-1.5b-instruct-q4_k_m,texto_formal,1071.1333,1.25,1.26,0.05,1.25,1.26
+qwen2.5-7b-instruct-q4_k_m,classificacao_tematica,1584.3333,1.22,1.44,0.0881,1.2,1.41
+qwen2.5-7b-instruct-q4_k_m,qa_factual,865.2,1.46,1.22,0.0468,1.41,1.16
+qwen2.5-7b-instruct-q4_k_m,resumo_tecnico,2233.7333,1.15,1.11,0.1235,1.12,1.07
+qwen2.5-7b-instruct-q4_k_m,texto_formal,3077.9333,1.07,1.28,0.1752,1.08,1.29

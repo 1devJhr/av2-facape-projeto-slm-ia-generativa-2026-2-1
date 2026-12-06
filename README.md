@@ -13,6 +13,7 @@ Pergunta: um SLM local (1,5B–3B, quantizado) com few-shot, RAG ou LoRA alcanç
 - [Dicionário de dados](docs/dicionario-de-dados.md)
 - [Resultados da E4](docs/resultados-e4.md)
 - [RAG e ablação (E5)](docs/rag.md)
+- [Resultados da E5](docs/resultados-e5.md)
 - [Passagem E5–E8](docs/passagem-e5-e8.md)
 - Configs: [experimento](configs/experimento-base.yaml) · [modelos](configs/modelos.yaml) · [perfis GUS](configs/gus-perfis.yaml)
 
@@ -56,6 +57,7 @@ python -m src.executar_rodadas --cenarios zero_shot few_shot   # E4: 72 rodadas 
 python scripts/gerar_tabelas_e4.py        # E4: tabelas e figuras a partir do runs.csv
 python scripts/ablacao_rag.py             # E5: ablação da recuperação (só validação)
 python -m src.executar_rodadas --cenarios rag   # E5: 36 rodadas -> experiments/runs.csv
+python scripts/gerar_tabelas_e5.py        # E5: tabelas e figuras do rag a partir do runs.csv
 ```
 
 O executor é retomável: rodadas já registradas com `status=ok` são puladas. Teste de fumaça (não grava no runs.csv; logs em `logs/fumaca/`, fora do Git): `python -m src.executar_rodadas --modelos qwen2.5-1.5b-instruct-q4_k_m --seeds 13 --limite-itens 2`.
@@ -68,7 +70,7 @@ O executor é retomável: rodadas já registradas com `status=ok` são puladas. 
 | E2 — Corpus, splits e dicionário | pronto |
 | E3 — Prompts, inferência e métricas | pronto |
 | E4 — Baseline + SLMs zero/few-shot | pronto: 72 rodadas, ver [resultados](docs/resultados-e4.md) |
-| E5 — RAG + ablação | em andamento: código pronto ([docs/rag.md](docs/rag.md)); faltam a ablação e as 36 rodadas |
+| E5 — RAG + ablação | pronto: 36 rodadas, ver [resultados](docs/resultados-e5.md) |
 | E6 — LoRA/QLoRA + avaliação humana | pendente |
 | E7 — Energia, custo, água, GUS, estatística | pendente |
 | E8 — Artigo, slides, pacote, defesa | pendente |

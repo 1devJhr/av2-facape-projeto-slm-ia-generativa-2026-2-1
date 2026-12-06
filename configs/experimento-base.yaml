@@ -56,11 +56,20 @@ cenarios:
       classificacao_tematica: [cl13, cl14, cl15]
       texto_formal: [tf13, tf14, tf16]
   rag:
-    embedder: bge-m3
-    chunk_tokens: 400
+    embedder: bge-m3                # configs/modelos.yaml -> embedder
+    chunk_tokens: 400               # tokens do tokenizador do bge-m3; trechos não cruzam artigos
     sobreposicao: 0.15
     top_k: 3
     similaridade: cosseno_normalizado
+    reranking: false                # true só se a ablação na validação justificar (registrar no diário)
+    candidatos_rerank: 20           # top-N do cosseno que o reranker reordena
+    limite_consulta_tokens: 1024    # entradas longas (artigo inteiro) são cortadas antes do embedding
+    prompt_contexto: contexto_rag_v1   # prompts/contexto_rag_v1.txt, antes do pedido do usuário
+    ablacao:                        # scripts/ablacao_rag.py; só no split de validação
+      split: validacao
+      top_k: [1, 3, 5]
+      chunk_tokens: [200, 400, 800]
+      reranking: [false, true]
   lora:
     metodo: qlora_4bit
     r: 16

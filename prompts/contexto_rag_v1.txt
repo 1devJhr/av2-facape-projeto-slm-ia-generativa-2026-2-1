@@ -1,0 +1,4 @@
+Trechos da legislação recuperados para esta tarefa. Use-os como base legal: não acrescente prazos, valores, artigos ou obrigações que não estejam nos trechos ou no próprio texto da tarefa. Ao citar a fonte, use a lei e o artigo indicados no cabeçalho do trecho.
+<<<
+{trechos}
+>>>

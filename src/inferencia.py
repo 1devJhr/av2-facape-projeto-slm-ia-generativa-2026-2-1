@@ -27,11 +27,13 @@ SIGLA_PARA_LEI = {
 
 # ---------- Servidor ----------
 class ServidorLlama:
-    def __init__(self, dir_llama: str, caminho_modelo: str, cfg_llama: dict, log: Path):
+    def __init__(self, dir_llama: str, caminho_modelo: str, cfg_llama: dict, log: Path,
+                 extras: list[str] | None = None):
         self.exe = Path(dir_llama) / "llama-server.exe"
         self.modelo = caminho_modelo
         self.cfg = cfg_llama
         self.log = log
+        self.extras = extras or []   # ex.: --embedding (E5) ou --lora (E6)
         self.url = f"http://127.0.0.1:{cfg_llama['porta']}"
         self.proc: subprocess.Popen | None = None
 
@@ -40,6 +42,7 @@ class ServidorLlama:
             str(self.exe), "-m", self.modelo, "--port", str(self.cfg["porta"]),
             "-c", str(self.cfg["contexto"]), "-t", str(self.cfg["threads"]),
             "-ngl", str(self.cfg["n_gpu_layers"]), "--jinja", "-np", "1",
+            *self.extras,
         ]
         self.log.parent.mkdir(parents=True, exist_ok=True)
         self._fh = self.log.open("w", encoding="utf-8")
@@ -101,13 +104,16 @@ def resposta_exemplo(item: dict) -> str:
 
 
 def montar_mensagens(tarefa: str, entrada: str, exemplos: list[dict] | None = None,
-                     versao: str = "v1") -> list[dict]:
+                     versao: str = "v1", contexto: str | None = None) -> list[dict]:
+    """`contexto` (cenário RAG) entra antes do pedido, na última mensagem do usuário;
+    o system prompt é o mesmo dos outros cenários."""
     system, user_tpl = carregar_prompt(tarefa, versao)
     msgs = [{"role": "system", "content": system}]
     for ex in exemplos or []:
         msgs.append({"role": "user", "content": user_tpl.replace("{entrada}", ex["entrada"])})
         msgs.append({"role": "assistant", "content": resposta_exemplo(ex)})
-    msgs.append({"role": "user", "content": user_tpl.replace("{entrada}", entrada)})
+    pedido = user_tpl.replace("{entrada}", entrada)
+    msgs.append({"role": "user", "content": f"{contexto}\n\n{pedido}" if contexto else pedido})
     return msgs
 
 

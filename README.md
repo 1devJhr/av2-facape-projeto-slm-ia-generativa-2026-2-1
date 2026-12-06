@@ -12,6 +12,7 @@ Pergunta: um SLM local (1,5B–3B, quantizado) com few-shot, RAG ou LoRA alcanç
 - [Diário experimental](docs/diario-experimental.md)
 - [Dicionário de dados](docs/dicionario-de-dados.md)
 - [Resultados da E4](docs/resultados-e4.md)
+- [RAG e ablação (E5)](docs/rag.md)
 - [Passagem E5–E8](docs/passagem-e5-e8.md)
 - Configs: [experimento](configs/experimento-base.yaml) · [modelos](configs/modelos.yaml) · [perfis GUS](configs/gus-perfis.yaml)
 
@@ -43,6 +44,7 @@ cp .env.example .env           # ajuste os caminhos dos modelos e do llama.cpp
 
 1. Baixe o llama.cpp `b12991` para Windows com CUDA 13.5 (`llama-b12991-bin-win-cuda-13.5-x64.zip` + `cudart-llama-bin-win-cuda-13.5-x64.zip`) em https://github.com/ggml-org/llama.cpp/releases e extraia os dois na pasta de `LABIA_DIR_LLAMA`.
 2. Baixe os 3 GGUF listados em [configs/modelos.yaml](configs/modelos.yaml) para `LABIA_DIR_MODELOS` e confira o SHA-256.
+3. Para a E5, baixe também o `embedder` (bge-m3) e o `reranker` (bge-reranker-v2-m3) do mesmo arquivo. O executor confere os hashes deles.
 
 ## Reprodução
 
@@ -52,9 +54,11 @@ python scripts/processar_corpus.py        # E2: limpa e segmenta -> dados/proces
 python scripts/construir_splits.py        # E2: gera e valida dados/splits/
 python -m src.executar_rodadas --cenarios zero_shot few_shot   # E4: 72 rodadas -> experiments/runs.csv
 python scripts/gerar_tabelas_e4.py        # E4: tabelas e figuras a partir do runs.csv
+python scripts/ablacao_rag.py             # E5: ablação da recuperação (só validação)
+python -m src.executar_rodadas --cenarios rag   # E5: 36 rodadas -> experiments/runs.csv
 ```
 
-O executor é retomável: rodadas já registradas com `status=ok` são puladas. Teste de fumaça sem gravar: `python -m src.executar_rodadas --modelos qwen2.5-1.5b-instruct-q4_k_m --seeds 13 --limite-itens 2`.
+O executor é retomável: rodadas já registradas com `status=ok` são puladas. Teste de fumaça (não grava no runs.csv; logs em `logs/fumaca/`, fora do Git): `python -m src.executar_rodadas --modelos qwen2.5-1.5b-instruct-q4_k_m --seeds 13 --limite-itens 2`.
 
 ## Status das entregas
 
@@ -64,7 +68,7 @@ O executor é retomável: rodadas já registradas com `status=ok` são puladas. 
 | E2 — Corpus, splits e dicionário | pronto |
 | E3 — Prompts, inferência e métricas | pronto |
 | E4 — Baseline + SLMs zero/few-shot | pronto: 72 rodadas, ver [resultados](docs/resultados-e4.md) |
-| E5 — RAG + ablação | pendente |
+| E5 — RAG + ablação | em andamento: código pronto ([docs/rag.md](docs/rag.md)); faltam a ablação e as 36 rodadas |
 | E6 — LoRA/QLoRA + avaliação humana | pendente |
 | E7 — Energia, custo, água, GUS, estatística | pendente |
 | E8 — Artigo, slides, pacote, defesa | pendente |

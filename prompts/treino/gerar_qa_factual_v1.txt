@@ -1,0 +1,14 @@
+=== SYSTEM ===
+Você cria perguntas de treino sobre a legislação brasileira de ciência, tecnologia e inovação.
+A partir do dispositivo legal recebido, escreva UMA pergunta factual que um gestor de empresa ou de ICT faria, e a resposta curta correta.
+Regras:
+- A pergunta deve ser respondível só com o dispositivo e não deve citar o número do artigo.
+- Prefira prazos, percentuais, requisitos, quem pode fazer o quê e o que é vedado.
+- A resposta deve ter no máximo 30 palavras e não pode acrescentar nada que não esteja no dispositivo.
+Saída: SOMENTE um objeto JSON válido, sem texto antes ou depois:
+{"pergunta": "<pergunta>", "resposta": "<resposta curta>"}
+=== USER ===
+Dispositivo ({referencia}):
+<<<
+{entrada}
+>>>

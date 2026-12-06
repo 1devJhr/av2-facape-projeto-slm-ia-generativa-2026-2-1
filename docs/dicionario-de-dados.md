@@ -67,4 +67,16 @@ Regras de limpeza: `dados/processado/regras-limpeza.txt`.
   2. em resumo e classificação, nenhum artigo aparece nos dois splits da mesma tarefa;
   3. dentro da mesma tarefa, no máximo 20% de 8-gramas compartilhados. Fórmulas legais padrão, como "pesquisa tecnológica e desenvolvimento de inovação tecnológica", se repetem entre artigos e não contam como vazamento abaixo desse limiar.
 - Os exemplos few-shot vêm só da validação.
-- O conjunto de treino do LoRA (E6) deve excluir os artigos usados no teste.
+- O conjunto de treino do LoRA (E6) exclui os artigos usados no teste e na validação (seção 6).
+
+## 6. `dados/splits/treino.csv` (E6)
+
+Gerado por `scripts/construir_treino.py`. Mesmas colunas de `teste.csv`, com `split` = `estrato` = `treino` e ids `tr-qa001`, `tr-rs001` etc.
+
+- **Método:** destilação do baseline. O Qwen2.5-7B (professor) gera os ouros a partir de artigos que não são fonte de nenhum item de teste ou validação. Resumo e classificação usam o próprio prompt da tarefa com os 3 exemplos few-shot; QA e texto formal usam os prompts de geração de `prompts/treino/`, que criam a pergunta (ou a consulta) e a resposta (ou o parecer).
+- **Pool:** artigos com pelo menos 40 palavras, sem 8-gramas compartilhados acima de 20% com o teste ou a validação e, na Lei 11.196, só o Capítulo III (arts. 17 a 26); os outros capítulos tratam de temas fora do domínio.
+- **Tamanho:** 50 itens por tarefa (200 no total), com amostragem alternada entre os atos (seed 13).
+- **Filtros:** schema válido, tamanhos dentro do pedido, confiança ≥ 0,7 na classificação, parecer citando o artigo e nenhuma entrada repetida. Os descartes ficam em `treino_manifesto.json`.
+- **Anti-vazamento:** o script falha se houver fonte de teste ou validação, entrada idêntica ou mais de 20% de 8-gramas compartilhados com qualquer entrada ou ouro deles.
+- **`treino_chat.jsonl`:** os mesmos itens no formato de conversa (system e user do prompt zero-shot v1 e a resposta no formato da tarefa), pronto para o treino do QLoRA.
+- **Limitação:** os ouros de treino não foram escritos por pessoas; o LoRA aprende a imitar o 7B. Não há itens adversários no treino.

@@ -1,0 +1,48 @@
+{
+  "metodo": "destilacao_do_baseline",
+  "professor": "qwen2.5-7b-instruct-q4_k_m",
+  "seed": 13,
+  "itens_por_tarefa": 50,
+  "total": 200,
+  "por_tarefa": {
+    "qa_factual": 50,
+    "resumo_tecnico": 50,
+    "classificacao_tematica": 50,
+    "texto_formal": 50
+  },
+  "por_ato": {
+    "D9283": 48,
+    "L10973": 47,
+    "L11196": 16,
+    "L13243": 46,
+    "L9279": 43
+  },
+  "classes_classificacao": {
+    "infraestrutura_pesquisa": 8,
+    "financiamento_fomento": 10,
+    "incentivo_fiscal": 6,
+    "propriedade_intelectual": 14,
+    "recursos_humanos_pd": 9,
+    "cooperacao_ict_empresa": 3
+  },
+  "pool_artigos": 243,
+  "fora_do_pool": {
+    "8-gramas > 20% com teste/validação": 4,
+    "curto (< 40 palavras)": 124,
+    "fonte do teste/validação": 30,
+    "Lei 11.196 fora do Cap. III": 122
+  },
+  "descartes_qualidade": {
+    "qa_factual: JSON inválido": 1,
+    "texto_formal: campos fora do pedido": 3
+  },
+  "prompts": {
+    "qa_factual": "treino/gerar_qa_factual_v1",
+    "resumo_tecnico": "few_shot",
+    "classificacao_tematica": "few_shot",
+    "texto_formal": "treino/gerar_texto_formal_v1"
+  },
+  "energia_geracao_wh": 13.466,
+  "minutos": 8.6,
+  "observacao": "custo único de preparação; não entra na energia das rodadas"
+}

@@ -78,6 +78,17 @@ cenarios:
     epocas: 2
     lr: 2.0e-4
     fonte_treino: dados/splits/treino.csv
+    treino:                         # scripts/construir_treino.py
+      metodo: destilacao_do_baseline   # o 7B gera os ouros a partir de artigos fora do teste/validação
+      professor: qwen2.5-7b-instruct-q4_k_m
+      itens_por_tarefa: 50
+      seed: 13
+      min_palavras_artigo: 40
+      prompts:                      # few_shot = prompt da própria tarefa com os 3 exemplos da validação
+        qa_factual: treino/gerar_qa_factual_v1
+        resumo_tecnico: few_shot
+        classificacao_tematica: few_shot
+        texto_formal: treino/gerar_texto_formal_v1
 
 splits:
   teste: {arquivo: dados/splits/teste.csv, itens_por_tarefa: 12, total: 48}

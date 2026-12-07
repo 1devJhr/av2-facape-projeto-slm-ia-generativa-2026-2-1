@@ -105,22 +105,30 @@ eficiencia:
     pais: BRA
   custo:
     tarifa_eletrica_brl_kwh:
-      valor: 0.80
+      valor: 1.07
       unidade: R$/kWh
-      fonte: "Ordem de grandeza da tarifa residencial B1 com tributos no Nordeste (ANEEL, 2026); valor de referência, ajustar à conta real na E7"
-      data: "2026-12-04"
+      fonte: "Neoenergia Pernambuco, B1 residencial convencional, bandeira verde: R$ 0,79886/kWh sem tributos (TUSD 0,53521 + TE 0,26365; ANEEL, REH nº 3.583/2026, vigente de 29/04/2026 a 28/04/2027), mais ICMS de 20%, PIS e COFINS: cerca de R$ 1,07/kWh (quantogasta.com.br/tarifas/pernambuco e calculadoradomundo.com.br, out-nov/2026). Sem a conta real do grupo, usa-se a tarifa oficial da distribuidora."
+      data: "2026-12-07"
+      valor_nas_rodadas: 0.80      # valor de referência gravado na coluna custo_usd_1k do runs.csv; a E7 recalcula com o valor acima
     cotacao_usd_brl:
-      valor: 5.50
+      valor: 5.5501
       unidade: R$/US$
-      fonte: "Valor de referência; substituir pela PTAX do Banco Central na data da rodada (E7)"
-      data: "2026-12-04"
+      fonte: "PTAX de venda do Banco Central do Brasil (SGS 1), fechamento de 30/11/2026"
+      data: "2026-11-30"
+      valor_nas_rodadas: 5.50
+    excluido: "amortização do hardware e custo do treino/destilação (declarados à parte em docs/resultados-e7.md)"
   agua:
     pue: 1.0                       # máquina local, sem refrigeração de datacenter
-    wue_fonte_l_kwh:
+    wue_fonte_l_kwh:               # cenário baixo (usado nas rodadas e no GUS)
       valor: 2.0
       unidade: L/kWh
-      fonte: "Ordem de grandeza da intensidade hídrica da geração elétrica em matriz com forte participação hidrelétrica (literatura de pegada hídrica); valor de referência a refinar na E7"
+      fonte: "Ordem de grandeza da água consumida na geração termelétrica (resfriamento), sem a evaporação dos reservatórios das hidrelétricas"
       data: "2026-12-04"
+    wue_fonte_alto_l_kwh:          # cenário alto (limite superior, só no relatório de água)
+      valor: 65.08
+      unidade: L/kWh
+      fonte: "Semertzidis, Spataru e Bleischwitz (2019), J. Sustain. Dev. Energy Water Environ. Syst. 7(1):122-138, doi:10.13044/j.sdewes.d6.0229: evaporação média de 163 hidrelétricas brasileiras, 2010-2016, sem os 8 maiores valores (com eles, 103,7 L/kWh). Supõe toda a energia vinda de hidrelétrica, por isso é limite superior."
+      data: "2026-12-07"
 
 saida:
   runs_csv: experiments/runs.csv

@@ -1,0 +1,13 @@
+perfil,tarefa,vencedor,gus_vencedor,melhor_slm,gus_melhor_slm,melhor_baseline,gus_melhor_baseline,slm_vence_baseline
+qualidade,classificacao_tematica,llama-3.2-3b-instruct-q4_k_m · lora,0.522,llama-3.2-3b-instruct-q4_k_m · lora,0.522,qwen2.5-7b-instruct-q4_k_m · few_shot,0.5122,True
+qualidade,qa_factual,qwen2.5-1.5b-instruct-q4_k_m · rag,0.2146,qwen2.5-1.5b-instruct-q4_k_m · rag,0.2146,qwen2.5-7b-instruct-q4_k_m · rag,-0.0458,True
+qualidade,resumo_tecnico,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.326,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.326,qwen2.5-7b-instruct-q4_k_m · few_shot,0.1501,True
+qualidade,texto_formal,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.3827,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.3827,qwen2.5-7b-instruct-q4_k_m · few_shot,0.3073,True
+economico,classificacao_tematica,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.3546,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.3546,qwen2.5-7b-instruct-q4_k_m · few_shot,0.1849,True
+economico,qa_factual,qwen2.5-1.5b-instruct-q4_k_m · rag,0.1002,qwen2.5-1.5b-instruct-q4_k_m · rag,0.1002,qwen2.5-7b-instruct-q4_k_m · zero_shot,-0.2418,True
+economico,resumo_tecnico,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.2328,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.2328,qwen2.5-7b-instruct-q4_k_m · zero_shot,-0.0855,True
+economico,texto_formal,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.2734,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.2734,qwen2.5-7b-instruct-q4_k_m · few_shot,0.0663,True
+instituicao_orcamento_restrito,classificacao_tematica,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.2483,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.2483,qwen2.5-7b-instruct-q4_k_m · few_shot,-0.0606,True
+instituicao_orcamento_restrito,qa_factual,qwen2.5-1.5b-instruct-q4_k_m · zero_shot,0.048,qwen2.5-1.5b-instruct-q4_k_m · zero_shot,0.048,qwen2.5-7b-instruct-q4_k_m · zero_shot,-0.3562,True
+instituicao_orcamento_restrito,resumo_tecnico,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.163,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.163,qwen2.5-7b-instruct-q4_k_m · zero_shot,-0.2612,True
+instituicao_orcamento_restrito,texto_formal,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.1913,qwen2.5-1.5b-instruct-q4_k_m · few_shot,0.1913,qwen2.5-7b-instruct-q4_k_m · few_shot,-0.1144,True

@@ -1,0 +1,10 @@
+tarefa,modelo,cenario,n_itens,fidelidade,correcao_juridica,completude,clareza,registro_formal,rubrica_media,rubrica_norm,rubrica_norm_dp_itens
+qa_factual,llama-3.2-3b-instruct-q4_k_m,rag,12,0.583,,,,,,,
+qa_factual,qwen2.5-1.5b-instruct-q4_k_m,rag,12,0.833,,,,,,,
+qa_factual,qwen2.5-7b-instruct-q4_k_m,rag,12,0.75,,,,,,,
+resumo_tecnico,llama-3.2-3b-instruct-q4_k_m,rag,12,,4.17,3.46,4.08,4.62,4.08,0.771,0.125
+resumo_tecnico,qwen2.5-1.5b-instruct-q4_k_m,rag,12,,3.75,3.75,3.67,4.12,3.82,0.706,0.166
+resumo_tecnico,qwen2.5-7b-instruct-q4_k_m,few_shot,12,,4.04,3.58,4.33,4.54,4.12,0.781,0.139
+texto_formal,llama-3.2-3b-instruct-q4_k_m,lora,12,,2.0,2.54,3.83,4.33,3.18,0.544,0.113
+texto_formal,qwen2.5-1.5b-instruct-q4_k_m,few_shot,12,,2.0,2.33,3.79,4.29,3.1,0.526,0.151
+texto_formal,qwen2.5-7b-instruct-q4_k_m,rag,12,,2.79,2.96,3.88,4.46,3.52,0.63,0.172

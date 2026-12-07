@@ -1,7 +1,7 @@
 # Protocolo experimental (congelado)
 
 **Projeto:** SLMs Sustentáveis para P&D e Inovação (ODS 9.5)
-**Versão do protocolo:** 1.0.0 — congelado em ____/____/2026
+**Versão do protocolo:** 1.0.0 — congelado em 04/12/2026
 **Configs correspondentes:** `configs/experimento-base.yaml`, `configs/modelos.yaml`, `configs/gus-perfis.yaml`
 
 > Depois de congelado, este protocolo não muda em silêncio. Qualquer alteração vira nova versão (1.0.1, 1.1.0…) com registro em `docs/diario-experimental.md` (data, o que mudou, por quê e quais rodadas ficam afetadas). Rodadas feitas em versões diferentes não se comparam.

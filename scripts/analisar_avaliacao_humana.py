@@ -77,7 +77,12 @@ def abrir_chave() -> pd.DataFrame:
     arq = origem if origem.exists() else destino
     if not arq.exists():
         sys.exit("ERRO: chave não encontrada em .cache/avaliacao-humana/ nem em resultados/avaliacao-humana/")
-    if hashlib.sha256(arq.read_bytes()).hexdigest() != manifesto["chave_sha256"]:
+    # O hash do manifesto foi calculado no Windows (CRLF). Clones em Linux ou com outra configuração
+    # do Git recebem o mesmo conteúdo com LF; as duas formas são aceitas, qualquer outra mudança não.
+    bruto = arq.read_bytes()
+    lf = bruto.replace(b"\r\n", b"\n")
+    variantes = {hashlib.sha256(v).hexdigest() for v in (bruto, lf, lf.replace(b"\n", b"\r\n"))}
+    if manifesto["chave_sha256"] not in variantes:
         sys.exit("ERRO: o SHA-256 da chave não confere com o manifesto (a chave foi alterada)")
     if arq != destino:
         shutil.copyfile(arq, destino)

@@ -4,7 +4,7 @@
 **Entrega:** E1 — Proposta e protocolo congelado
 **Grupo:** grupo-XX *(preencher com o número oficial da turma)*
 **Integrantes:** João Gabriel de Souza Costa; João Henrique Marques dos Reis
-**Versão:** 1.0.0 — data de congelamento: ____/____/2026
+**Versão:** 1.0.0 — data de congelamento: 04/12/2026
 
 ---
 

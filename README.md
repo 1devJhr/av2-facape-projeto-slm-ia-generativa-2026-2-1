@@ -5,6 +5,15 @@ Projeto AV2 — Laboratório de IA Generativa (LabIA), FACAPE 2026.2.
 
 Pergunta: um SLM local (1,5B–3B, quantizado) com few-shot, RAG ou LoRA alcança ≥ 90% da qualidade de um modelo aberto maior (7B), com menos energia, custo, água e latência, em tarefas de orientação sobre o marco legal brasileiro de CT&I?
 
+## Entregáveis finais
+
+- **Artigo:** [artigo/artigo.pdf](artigo/artigo.pdf) (fonte em [artigo/artigo.md](artigo/artigo.md))
+- **Slides:** [slides/apresentacao.pptx](slides/apresentacao.pptx) (24 slides; fontes Electrolize e Cairo)
+- **Roteiro da defesa:** [docs/defesa.md](docs/defesa.md)
+- **Reprodução em um comando:** `make repro` (ou `python scripts/repro.py`)
+
+**Resultado em uma linha:** o melhor SLM alcança 90% do 7B em 2 de 4 tarefas (QA e resumo) gastando 36–62% da energia; no GUS, um SLM vence o 7B nas 12 combinações de tarefa e perfil.
+
 ## Documentos
 
 - [Proposta](docs/proposta.md)
@@ -16,7 +25,6 @@ Pergunta: um SLM local (1,5B–3B, quantizado) com few-shot, RAG ou LoRA alcanç
 - [Resultados da E5](docs/resultados-e5.md)
 - [Resultados da E6](docs/resultados-e6.md)
 - [Resultados da E7](docs/resultados-e7.md)
-- [Passagem E5–E8](docs/passagem-e5-e8.md)
 - Configs: [experimento](configs/experimento-base.yaml) · [modelos](configs/modelos.yaml) · [perfis GUS](configs/gus-perfis.yaml)
 
 ## Estrutura
@@ -32,7 +40,10 @@ notebooks/    treino QLoRA no Colab (E6)
 experiments/  runs.csv (uma linha por rodada)
 logs/         execucao/, energia/, custo/
 resultados/   metricas/, tabelas/, figuras/, avaliacao-humana/
-artigo/ slides/
+artigo/       artigo.md (fonte) e artigo.pdf
+slides/       apresentacao.pptx (o que será apresentado)
+Dockerfile    contêiner para o make repro (sem GPU)
+Makefile      alvos repro, docker-repro, artigo, fumaca, rodadas
 ```
 
 ## Ambiente
@@ -50,7 +61,20 @@ cp .env.example .env           # ajuste os caminhos dos modelos e do llama.cpp
 2. Baixe os 3 GGUF listados em [configs/modelos.yaml](configs/modelos.yaml) para `LABIA_DIR_MODELOS` e confira o SHA-256.
 3. Para a E5, baixe também o `embedder` (bge-m3) e o `reranker` (bge-reranker-v2-m3) do mesmo arquivo. O executor confere os hashes deles.
 
-## Reprodução
+## Reprodução rápida (sem GPU)
+
+Todas as 53 tabelas, a análise da avaliação humana e as figuras saem do `experiments/runs.csv`, dos logs e das planilhas versionadas. Para regenerar tudo e conferir com o que está no Git:
+
+```bash
+make repro                 # ou: python scripts/repro.py
+make docker-repro          # o mesmo num contêiner limpo (python:3.14.10-slim)
+```
+
+O `repro.py` falha se alguma tabela mudar; diferença em PNG só gera aviso (o matplotlib pode variar entre sistemas).
+
+Outro alvo: `make artigo` (pandoc + xelatex).
+
+## Reprodução completa (com GPU)
 
 ```bash
 python scripts/coletar_corpus.py          # E2: baixa os atos para dados/bruto/
@@ -76,11 +100,11 @@ O executor é retomável: rodadas já registradas com `status=ok` são puladas. 
 
 | Entrega | Status |
 |---------|--------|
-| E1 — Proposta e protocolo | em revisão (falta congelar data e fatores de eficiência) |
+| E1 — Proposta e protocolo | pronto: protocolo 1.0.0 congelado em 04/12/2026 |
 | E2 — Corpus, splits e dicionário | pronto |
 | E3 — Prompts, inferência e métricas | pronto |
 | E4 — Baseline + SLMs zero/few-shot | pronto: 72 rodadas, ver [resultados](docs/resultados-e4.md) |
 | E5 — RAG + ablação | pronto: 36 rodadas, ver [resultados](docs/resultados-e5.md) |
 | E6 — LoRA/QLoRA + avaliação humana | pronto: 36 rodadas e avaliação humana, ver [resultados](docs/resultados-e6.md) |
 | E7 — Energia, custo, água, GUS, estatística | pronto: ver [resultados](docs/resultados-e7.md) |
-| E8 — Artigo, slides, pacote, defesa | pendente |
+| E8 — Artigo, slides, pacote, defesa | pronto: [artigo](artigo/artigo.pdf), [slides](slides/apresentacao.pptx), `make repro`, [roteiro da defesa](docs/defesa.md) |

@@ -63,3 +63,17 @@ reranker:                 # usado só na ablação e, se ela indicar, no cenári
   contexto: 2048
   n_gpu_layers: 99
   threads: 3
+
+# E6 (LoRA): adaptadores GGUF treinados em notebooks/treinar_qlora.ipynb (Colab, T4), fora do Git,
+# na pasta LABIA_DIR_ADAPTERS do .env. Relatórios de treino em resultados/lora/.
+# O executor confere o SHA-256 antes de subir o llama-server com --lora.
+adaptadores:
+  qwen2.5-7b-instruct-q4_k_m:
+    arquivo: qwen2.5-7b-instruct-q4_k_m-lora-f16.gguf
+    sha256: 1acf354a46ad031b6bce6849643c6705d0a205e0ac35df014b276952a2cd4857
+  qwen2.5-1.5b-instruct-q4_k_m:
+    arquivo: qwen2.5-1.5b-instruct-q4_k_m-lora-f16.gguf
+    sha256: 9d1f306bc3496ef3333d4fc56c66939663663bd23c4e126fb2b77997a1ae166e
+  llama-3.2-3b-instruct-q4_k_m:
+    arquivo: llama-3.2-3b-instruct-q4_k_m-lora-f16.gguf
+    sha256: c8150f1f935e9e1eb42b9dbf828afda399ff29c0876c02a7ad6fb3d1bed7417c

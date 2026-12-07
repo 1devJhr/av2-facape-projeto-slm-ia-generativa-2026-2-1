@@ -1,0 +1,81 @@
+{
+  "modelo": "qwen2.5-1.5b-instruct-q4_k_m",
+  "base_hf": "Qwen/Qwen2.5-1.5B-Instruct",
+  "metodo": "qlora_4bit",
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "epocas": 2,
+  "lr": 0.0002,
+  "seed": 13,
+  "alvos": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "lote_efetivo": 8,
+  "max_tokens": 2048,
+  "itens_treino": 200,
+  "parametros_treinaveis": 18464768,
+  "parametros_total": 1562179072,
+  "perda": [
+    {
+      "passo": 5,
+      "perda": 0.9032483100891113
+    },
+    {
+      "passo": 10,
+      "perda": 0.6173280239105224
+    },
+    {
+      "passo": 15,
+      "perda": 0.6517025470733643
+    },
+    {
+      "passo": 20,
+      "perda": 0.7520862579345703
+    },
+    {
+      "passo": 25,
+      "perda": 0.570791482925415
+    },
+    {
+      "passo": 30,
+      "perda": 0.5402371406555175
+    },
+    {
+      "passo": 35,
+      "perda": 0.6045584678649902
+    },
+    {
+      "passo": 40,
+      "perda": 0.4635711669921875
+    },
+    {
+      "passo": 45,
+      "perda": 0.4568655014038086
+    },
+    {
+      "passo": 50,
+      "perda": 0.3991095781326294
+    }
+  ],
+  "perda_final": 0.5959498476982117,
+  "minutos": 4.4,
+  "energia_treino_kwh": 0.0057,
+  "gpu": "Tesla T4",
+  "versoes": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.0",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.50.2",
+    "llama.cpp": "b12991"
+  },
+  "adapter_gguf": "qwen2.5-1.5b-instruct-q4_k_m-lora-f16.gguf",
+  "adapter_sha256": "9d1f306bc3496ef3333d4fc56c66939663663bd23c4e126fb2b77997a1ae166e",
+  "observacao": "treinado sobre a base em 4 bits (nf4) e aplicado no llama.cpp sobre a base GGUF Q4_K_M"
+}

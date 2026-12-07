@@ -7,8 +7,6 @@ Apresentação: `slides/apresentacao.pptx` (24 slides, ~12 min). As falas de cad
 | 1–15 | João Henrique | tema, motivação (ODS 9.5), pergunta, hipóteses, desenho das 144 rodadas, cenários, pipeline, métricas, melhor cenário por tarefa, gráfico de qualidade por cenário, RAG | ~6 min |
 | 16–24 | João Gabriel | LoRA, H1, avaliação humana, GUS, fronteira de Pareto, balanço das hipóteses, conclusão, recomendações, perguntas | ~6 min |
 
-Antes da defesa: instalar as fontes Electrolize e Cairo (Google Fonts) no PC da apresentação, senão o PowerPoint troca a fonte e alguns títulos quebram linha. Levar também uma cópia em PDF (no PowerPoint: Arquivo > Exportar), gerada no próprio PC com as fontes instaladas. O slide final de créditos do Slidesgo é obrigatório na licença gratuita.
-
 ## Perguntas prováveis e respostas curtas
 
 **Por que o baseline é um 7B local e não um modelo de API?**

@@ -1,0 +1,32 @@
+{
+  "configuracao_escolhida": {
+    "llama-3.2-3b-instruct-q4_k_m|resumo_tecnico": "rag",
+    "llama-3.2-3b-instruct-q4_k_m|texto_formal": "lora",
+    "llama-3.2-3b-instruct-q4_k_m|qa_factual": "rag",
+    "qwen2.5-1.5b-instruct-q4_k_m|resumo_tecnico": "rag",
+    "qwen2.5-1.5b-instruct-q4_k_m|texto_formal": "few_shot",
+    "qwen2.5-1.5b-instruct-q4_k_m|qa_factual": "rag",
+    "qwen2.5-7b-instruct-q4_k_m|resumo_tecnico": "few_shot",
+    "qwen2.5-7b-instruct-q4_k_m|texto_formal": "rag",
+    "qwen2.5-7b-instruct-q4_k_m|qa_factual": "rag"
+  },
+  "criterio_escolha": "cenário com maior Q automático médio nas 3 seeds (runs.csv)",
+  "seed_saida": 13,
+  "seed_embaralhamento": 47,
+  "respostas": {
+    "resumo_tecnico": 36,
+    "texto_formal": 36,
+    "qa_factual": 36
+  },
+  "itens_calibracao": 5,
+  "avaliadores": [
+    "joao-gabriel",
+    "joao-henrique"
+  ],
+  "planilhas": [
+    "avaliacao_joao-gabriel.xlsx",
+    "avaliacao_joao-henrique.xlsx"
+  ],
+  "chave": ".cache/avaliacao-humana/chave.csv (fora do Git até a análise)",
+  "chave_sha256": "155676922a74e18cbdd037684248b2954986919870c67d33db3618512fcd7ab3"
+}

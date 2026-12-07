@@ -126,3 +126,16 @@ saida:
   runs_csv: experiments/runs.csv
   logs_execucao: logs/execucao/
   logs_energia: logs/energia/
+
+avaliacao_humana:                 # protocolo §9; scripts/preparar_avaliacao_humana.py e analisar_avaliacao_humana.py
+  tarefas: [resumo_tecnico, texto_formal]   # rubrica de 4 critérios, 1 a 5
+  qa_fidelidade: true             # qa_factual: fidelidade 0/1 nos 12 itens de teste
+  configuracao: melhor_q_auto     # melhor cenário de cada modelo pelo Q automático médio
+  seed_saida: 13                  # saídas da 1ª repetição
+  seed_embaralhamento: 47
+  avaliadores: [joao-gabriel, joao-henrique]
+  criterios: [correcao_juridica, completude, clareza, registro_formal]
+  escala: [1, 5]
+  itens_calibracao: 5             # de dados/splits/treino.csv, fora do teste
+  kappa: ponderado_quadratico
+  meta_kappa: 0.60

@@ -67,7 +67,7 @@ Todas as 53 tabelas, a análise da avaliação humana e as figuras saem do `expe
 
 ```bash
 make repro                 # ou: python scripts/repro.py
-make docker-repro          # o mesmo num contêiner limpo (python:3.14.10-slim)
+make docker-repro          # o mesmo num contêiner limpo (python:3.14.10-slim; testado em 07/12/2026)
 ```
 
 O `repro.py` falha se alguma tabela mudar; diferença em PNG só gera aviso (o matplotlib pode variar entre sistemas).

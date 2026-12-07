@@ -14,6 +14,7 @@ Pergunta: um SLM local (1,5B–3B, quantizado) com few-shot, RAG ou LoRA alcanç
 - [Resultados da E4](docs/resultados-e4.md)
 - [RAG e ablação (E5)](docs/rag.md)
 - [Resultados da E5](docs/resultados-e5.md)
+- [Resultados da E6](docs/resultados-e6.md)
 - [Passagem E5–E8](docs/passagem-e5-e8.md)
 - Configs: [experimento](configs/experimento-base.yaml) · [modelos](configs/modelos.yaml) · [perfis GUS](configs/gus-perfis.yaml)
 
@@ -59,6 +60,12 @@ python scripts/gerar_tabelas_e4.py        # E4: tabelas e figuras a partir do ru
 python scripts/ablacao_rag.py             # E5: ablação da recuperação (só validação)
 python -m src.executar_rodadas --cenarios rag   # E5: 36 rodadas -> experiments/runs.csv
 python scripts/gerar_tabelas_e5.py        # E5: tabelas e figuras do rag a partir do runs.csv
+python scripts/construir_treino.py        # E6: treino do LoRA por destilação (usa o 7B)
+# notebooks/treinar_qlora.ipynb (Colab)   # E6: adaptadores QLoRA -> GGUF
+python -m src.executar_rodadas --cenarios lora  # E6: 36 rodadas -> experiments/runs.csv
+python scripts/preparar_avaliacao_humana.py  # E6: planilhas cegas
+python scripts/analisar_avaliacao_humana.py  # E6: kappa e notas por modelo
+python scripts/gerar_tabelas_e6.py        # E6: tabelas e figura do lora
 ```
 
 O executor é retomável: rodadas já registradas com `status=ok` são puladas. Teste de fumaça (não grava no runs.csv; logs em `logs/fumaca/`, fora do Git): `python -m src.executar_rodadas --modelos qwen2.5-1.5b-instruct-q4_k_m --seeds 13 --limite-itens 2`.
@@ -72,6 +79,6 @@ O executor é retomável: rodadas já registradas com `status=ok` são puladas. 
 | E3 — Prompts, inferência e métricas | pronto |
 | E4 — Baseline + SLMs zero/few-shot | pronto: 72 rodadas, ver [resultados](docs/resultados-e4.md) |
 | E5 — RAG + ablação | pronto: 36 rodadas, ver [resultados](docs/resultados-e5.md) |
-| E6 — LoRA/QLoRA + avaliação humana | pendente |
+| E6 — LoRA/QLoRA + avaliação humana | pronto: 36 rodadas e avaliação humana, ver [resultados](docs/resultados-e6.md) |
 | E7 — Energia, custo, água, GUS, estatística | pendente |
 | E8 — Artigo, slides, pacote, defesa | pendente |
